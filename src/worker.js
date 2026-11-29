@@ -525,7 +525,7 @@ function leetcodePayload(d) {
       contest: {
         rating: rank?.rating ?? 0,
         topPercentage,
-        attended: attendedFromHistory || rank?.attendedContestsCount ?? 0,
+        attended: attendedFromHistory || (rank?.attendedContestsCount ?? 0),
         totalParticipants,
         rank: rankEstimate,
         history,
