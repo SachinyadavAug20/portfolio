@@ -17,23 +17,20 @@ const navLinks = [
 ];
 
 const Navbar = () => {
-  const [isHidden, setIsHidden] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const { pathname, hash } = useLocation();
   const isHome = pathname === "/";
   const contactRef = useRef<HTMLAnchorElement>(null);
   const lastScrollY = useRef(0);
 
-  /* Hide on scroll down, reveal on scroll up / at the top */
+  /* Subtle shadow only when scrolled — navbar stays visible, never slides away */
   useEffect(() => {
     let ticking = false;
     const onScroll = () => {
       if (!ticking) {
         window.requestAnimationFrame(() => {
-          const y = window.scrollY;
-          setIsHidden(y > lastScrollY.current && y > 44);
-          setScrolled(y > 10);
-          lastScrollY.current = y > 44 ? y : 0;
+          setScrolled(window.scrollY > 10);
+          lastScrollY.current = window.scrollY;
           ticking = false;
         });
         ticking = true;
@@ -67,7 +64,7 @@ const Navbar = () => {
           className={`${baseClasses} ${
             active
               ? "text-zinc-950 dark:text-white border-b-2 border-b-[var(--nav-accent)] pb-[calc(1.5rem-2px)]"
-              : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white"
+              : "text-zinc-500 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white"
           }`}
         >
           <span className="nav-label">{name}</span>
@@ -79,21 +76,12 @@ const Navbar = () => {
   return (
     <motion.header
       className={`navbar fixed top-0 inset-x-0 z-[100] ${scrolled ? "shadow-sm" : ""}`}
-      initial={{ y: -30, opacity: 0 }}
-      animate={{
-        y: isHidden ? -90 : 0,
-        opacity: isHidden ? 0 : 1,
-        scale: isHidden ? 0.96 : 1,
-      }}
-      transition={{
-        type: "spring",
-        stiffness: 340,
-        damping: 30,
-        mass: 0.8,
-      }}
+      initial={{ opacity: 0, y: -10 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ type: "spring", stiffness: 340, damping: 30, mass: 0.8 }}
     >
       <div
-        className="island-capsule pointer-events-none relative flex items-center justify-between px-4 sm:px-6 py-3 sm:py-3.5 md:px-8 pointer-events-auto border-b border-zinc-200/80 dark:border-zinc-800/80 bg-white/85 dark:bg-[#090a0f]/80 backdrop-blur-md"
+        className="island-capsule relative flex items-center justify-between px-4 sm:px-6 py-3 sm:py-3.5 md:px-8 pointer-events-auto border-b border-zinc-200/80 dark:border-zinc-800/80 bg-white/80 dark:bg-[#090a0f]/80 backdrop-blur-md"
       >
         {/* Hairline accent across the bar */}
         <div
