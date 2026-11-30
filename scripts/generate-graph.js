@@ -273,6 +273,25 @@ function refreshStaticSeo() {
   } catch {}
 }
 
+function writeEmptyGraph() {
+  const now = new Date().toISOString();
+  const emptyGraph = {
+    generatedAt: now,
+    counts: { notes: 0, folders: 0, links: 0, wikiLinks: 0, fresh: 0 },
+    nodes: [],
+    links: [],
+  };
+  writeFileSync(OUT_PATH, JSON.stringify(emptyGraph, null, 1) + "\n");
+  writeFileSync(
+    DATES_PATH,
+    JSON.stringify({ generatedAt: now, dates: {} }, null, 1) + "\n",
+  );
+  refreshStaticSeo();
+  console.warn(
+    `generate-graph: wrote empty graph (GitHub API unavailable) → ${OUT_PATH}`,
+  );
+}
+
 function keepExisting(reason) {
   if (existsSync(OUT_PATH)) {
     console.warn(`generate-graph: ${reason}; keeping existing graph.json.`);
@@ -282,8 +301,10 @@ function keepExisting(reason) {
     refreshStaticSeo();
     process.exit(0);
   }
-  console.error(`generate-graph: ${reason}; no existing graph.json to keep.`);
-  process.exit(1);
+  /* no cached graph and GitHub unreachable — ship an empty graph so the
+     build never fails, rather than exiting 1 */
+  writeEmptyGraph();
+  process.exit(0);
 }
 
 /* backlinks.json = wiki links inverted for the article page; titles limited
