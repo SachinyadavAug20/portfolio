@@ -117,12 +117,12 @@ const Navbar = () => {
               tap(6);
               window.dispatchEvent(new Event("palette-open"));
             }}
-            className="nav-cmdk-btn group bg-grad-hero rounded-full shadow-[0_0_20px_rgba(243,66,151,0.45)]"
+            className="nav-cmdk-btn group"
             aria-label="Open command palette"
             title="Search & commands"
           >
-            <Search className="size-3 text-white group-hover:text-white transition-colors" />
-            <span className="hidden sm:inline font-mono text-[10px] text-white group-hover:text-white transition-colors">
+            <Search className="size-3 text-zinc-500 dark:text-zinc-400 group-hover:text-foreground transition-colors" />
+            <span className="hidden sm:inline font-mono text-[10px] text-zinc-500 dark:text-zinc-400 group-hover:text-foreground transition-colors">
               {typeof navigator !== "undefined" && /mac|iphone|ipad|ipod/i.test(navigator.platform || navigator.userAgent)}
                 ? "⌘K"
                 : "Ctrl K"
@@ -136,7 +136,7 @@ const Navbar = () => {
           <a
             ref={contactRef}
             href="/#contact"
-            className={`contact-pill-grad hidden md:inline-flex items-center justify-center h-8 sm:h-8.5 px-3 sm:px-3.5 rounded-full text-xs font-semibold bg-grad-sunflower text-[#740024] transition-all duration-300 shrink-0`}
+            className="hidden md:inline-flex items-center justify-center h-8 sm:h-8.5 px-3 sm:px-3.5 rounded-full text-xs font-semibold bg-[#38bdf8] text-[#082f49] hover:bg-[#0ea5e9] hover:shadow-[0_0_18px_rgba(56,189,248,0.45)] transition-all duration-300 active:scale-95 shrink-0"
             onClick={(e) => {
               tap(8);
               if (isHome) {

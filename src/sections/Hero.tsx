@@ -109,7 +109,7 @@ const Hero = () => {
             <div className="flex flex-col sm:flex-row items-center gap-3 sm:gap-4 z-10 w-full sm:w-auto">
               <Button
                 text="See my work"
-                className="cta-btn-grad w-full sm:w-60 md:w-64 h-14"
+                className="w-full sm:w-60 md:w-64 h-14 active:scale-95 transition-transform"
                 id="counter"
               />
               <Button
@@ -117,7 +117,7 @@ const Hero = () => {
                 href="https://docs.google.com/document/d/1RFTuBerLRMMHeu0Ac4GvaXu7lUuRUDXo/edit?usp=sharing"
                 arrowImg="/images/arrow-right.svg"
                 arrowAlt="resume link"
-                className="cta-btn-grad w-full sm:w-60 md:w-64 h-14"
+                className="w-full sm:w-60 md:w-64 h-14 active:scale-95 transition-transform"
               />
             </div>
           </div>
