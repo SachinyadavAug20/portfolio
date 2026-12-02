@@ -1635,11 +1635,23 @@ section {
 
 .blog-content code {
   @apply text-base;
+  color: #004C8D;
+}
+.dark .blog-content code {
+  color: #6CCCED;
 }
 
 .blog-content :not(pre) > code {
   @apply bg-black-200 px-2 py-0.5 rounded-md text-blue-50 font-medium;
   font-size: 0.95em;
+  color: #004C8D;
+  background: color-mix(in srgb, #004C8D 10%, transparent);
+  border: 1px solid color-mix(in srgb, #004C8D 30%, transparent);
+}
+.dark .blog-content :not(pre) > code {
+  color: #6CCCED;
+  background: color-mix(in srgb, #6CCCED 10%, transparent);
+  border-color: color-mix(in srgb, #6CCCED 25%, transparent);
 }
 
 .blog-content blockquote {
@@ -1757,11 +1769,39 @@ section {
 }
 
 .blog-content pre {
+  @apply bg-black-200 p-4 md:p-5 rounded-xl overflow-x-auto;
+  white-space: pre;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: #004C8D;
+  border: 1px solid color-mix(in srgb, #004C8D 25%, transparent);
   margin: 1.5rem 0;
+}
+.dark .blog-content pre {
+  color: #6CCCED;
+  background: #18181b;
+  border-color: color-mix(in srgb, #6CCCED 25%, transparent);
+}
+
+.blog-content pre code {
+  color: inherit;
 }
 
 .blog-content blockquote {
   @apply my-8 pl-8;
+  border-left: 4px solid #F27F01;
+  background: color-mix(in srgb, #F27F01 8%, transparent);
+  color: color-mix(in srgb, var(--flip-white-50) 90%, transparent);
+  font-style: italic;
+  padding-left: 1rem;
+}
+.dark .blog-content blockquote {
+  border-left-color: #FFE46D;
+  background: color-mix(in srgb, #FFE46D 6%, transparent);
+}
+.blog-content blockquote p {
+  @apply my-2;
+  margin: 0;
 }
 
 .blog-content h1 {
@@ -1814,19 +1854,33 @@ section {
 
 .blog-content p {
   @apply my-4;
+  color: color-mix(in srgb, var(--flip-white-50) 92%, transparent);
 }
 
 .blog-content ul {
   @apply list-disc pl-7 my-4;
+  color: #004C8D;
+}
+.blog-content ul li {
+  list-style-color: #004C8D;
 }
 
 .blog-content ol {
   @apply list-decimal pl-7 my-4;
+  color: #4E27B2;
+}
+.blog-content ol li {
+  list-style-color: #4E27B2;
 }
 
 .blog-content li {
   @apply my-2;
   line-height: 1.8;
+  color: color-mix(in srgb, var(--flip-white-50) 90%, transparent);
+}
+.blog-content li strong {
+  color: var(--flip-white-50);
+  font-weight: 700;
 }
 
 .blog-content li > ul,
@@ -1835,7 +1889,27 @@ section {
 }
 
 .blog-content a {
-  @apply text-blue-50 underline underline-offset-2 decoration-blue-50/30 hover:decoration-blue-50 transition-colors;
+  @apply underline underline-offset-2 decoration-blue-50/30 hover:decoration-blue-50 transition-colors;
+  color: #004C8D;
+  text-decoration-color: color-mix(in srgb, #004C8D 55%, transparent);
+}
+.blog-content a:hover {
+  color: #6CCCED;
+  text-decoration-color: #004C8D;
+}
+.blog-content a:active {
+  color: #39CDC2;
+  transform: none;
+}
+.dark .blog-content a {
+  color: #6CCCED;
+}
+.dark .blog-content a:hover {
+  color: #CBFAF0;
+  text-decoration-color: #6CCCED;
+}
+.dark .blog-content a:active {
+  color: #256BCE;
 }
 
 /* obsidian-style wiki links — chips, not raw paths. Sky ink on paper, sky
@@ -1921,6 +1995,7 @@ section {
 
 .blog-content hr {
   @apply my-10 border-black-50;
+  border-color: color-mix(in srgb, var(--flip-white-50) 30%, transparent);
 }
 
 .blog-content table {
