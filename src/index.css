@@ -3125,7 +3125,9 @@ html.cat-cursor-on :is(input, textarea, [contenteditable="true"]) {
 
 /* gradient text — works on both themes via background-clip: text */
 .text-grad {
-  @apply bg-clip-text text-transparent;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
   background-size: 200% 200%;
 }
 .text-grad-violet { background-image: var(--grad-violet); }
