@@ -345,7 +345,7 @@ const Contact = ({ initialMode }: ContactProps = {}) => {
             <Check className="size-6 stroke-[2.5]" />
           </div>
           <div className="flex flex-col gap-1">
-            <h3 className="text-base sm:text-lg font-semibold text-foreground">Message sent!</h3>
+            <h3 className="text-base sm:text-lg font-semibold text-grad text-grad-hero">Message sent!</h3>
             <p className="text-xs sm:text-sm text-white-50/70 max-w-xs">
               Thanks{sentName ? `, ${sentName}` : ""} — your note landed in my inbox. I usually reply within 24 hours.
             </p>

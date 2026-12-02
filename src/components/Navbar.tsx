@@ -49,7 +49,7 @@ const Navbar = () => {
   const NavbarLink = ({ link, name }: { link: string; name: string }) => {
     const active = isActive(link);
     const baseClasses =
-      "relative px-3 sm:px-3.5 py-1.5 text-xs sm:text-sm font-medium tracking-tight rounded-md transition-colors";
+      "relative px-3 sm:px-3.5 py-1.5 text-xs sm:text-sm font-medium tracking-tight rounded-md transition-colors grad-touch";
     return (
       <li key={link} className="relative">
         <a
@@ -136,7 +136,7 @@ const Navbar = () => {
           <a
             ref={contactRef}
             href="/#contact"
-            className={`grad-touch hidden md:inline-flex items-center justify-center h-8 sm:h-8.5 px-3 sm:px-3.5 rounded-full text-xs font-semibold bg-grad-sunflower text-[#740024] hover:shadow-[0_0_22px_rgba(255,185,36,0.55)] transition-all duration-300 active:scale-95 shrink-0`}
+            className={`contact-pill-grad hidden md:inline-flex items-center justify-center h-8 sm:h-8.5 px-3 sm:px-3.5 rounded-full text-xs font-semibold bg-grad-sunflower text-[#740024] transition-all duration-300 shrink-0`}
             onClick={(e) => {
               tap(8);
               if (isHome) {

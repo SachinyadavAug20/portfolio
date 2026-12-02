@@ -59,7 +59,7 @@ const TitleHeader = ({ title }: { title: string; sub?: string }) => {
         >
           <path d="M3 3h7v7" />
         </svg>
-        <div className="th-title font-semibold md:text-4xl text-2xl sm:text-3xl text-center">
+        <div className="th-title font-semibold md:text-4xl text-2xl sm:text-3xl text-center text-grad text-grad-hero">
           {title}
         </div>
         <svg

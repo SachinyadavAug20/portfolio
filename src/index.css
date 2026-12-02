@@ -3167,14 +3167,43 @@ html.cat-cursor-on :is(input, textarea, [contenteditable="true"]) {
 .border-grad-lagoon { border-image: var(--grad-lagoon) 1; }
 
 /* ============================================================================
-   Blog headings (# and ##) — colorful gradient text for readability
+   Blog headings (# and ##) — per-level colorful gradient text for readability
+   Backgrounds stay dark/light; only the type picks up Japanese gradient vol 1
    ============================================================================ */
-.blog-content h1,
-.blog-content h2,
-.blog-content h3,
+.blog-content h1 {
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  background-size: 200% 200%;
+  background-image: var(--grad-hero);
+  animation: grad-shift 7s ease infinite;
+  text-shadow: 0 0 10px rgba(0,0,0,0.35);
+}
+.blog-content h2 {
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  background-size: 200% 200%;
+  background-image: var(--grad-violet);
+  animation: grad-shift 8s ease infinite;
+  text-shadow: 0 0 10px rgba(0,0,0,0.35);
+}
+.blog-content h3 {
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  background-size: 200% 200%;
+  background-image: var(--grad-peach);
+  animation: grad-shift 9s ease infinite;
+  text-shadow: 0 0 10px rgba(0,0,0,0.35);
+}
 .blog-content h4 {
-  @apply text-grad text-grad-hero text-grad-shimmer;
-  /* keep a readable stroke-like contrast on very light themes */
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  background-size: 200% 200%;
+  background-image: var(--grad-lagoon);
+  animation: grad-shift 10s ease infinite;
   text-shadow: 0 0 10px rgba(0,0,0,0.35);
 }
 .dark .blog-content h1,
@@ -3228,8 +3257,58 @@ html.cat-cursor-on :is(input, textarea, [contenteditable="true"]) {
 }
 @media (hover: hover) {
   .nav-grad-link:hover::after { transform: scalex(1); }
+  /* gradient text flash on nav link hover (desktop) */
+  .nav-grad-link:hover {
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    background-size: 200% 200%;
+    background-image: var(--grad-hero);
+    animation: grad-shift 6s ease infinite;
+  }
 }
-.nav-grad-link:active { color: color-mix(in srgb, var(--foreground) 80%, black); }
+.nav-grad-link:active {
+  color: color-mix(in srgb, var(--foreground) 80%, black);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  background-size: 200% 200%;
+  background-image: var(--grad-hero);
+}
+
+/* command palette button — gradient fill, press glow */
+.nav-cmdk-btn {
+  @apply relative overflow-hidden;
+  transition: transform 0.1s ease, filter 0.2s ease, box-shadow 0.2s ease;
+}
+.nav-cmdk-btn:active {
+  transform: scale(0.92);
+  filter: saturate(1.4);
+}
+@media (hover: hover) {
+  .nav-cmdk-btn:hover {
+    filter: brightness(1.2) saturate(1.3);
+    box-shadow: 0 0 28px color-mix(in srgb, #F34297 70%, transparent),
+      0 0 50px rgba(255,255,255,0.2);
+  }
+}
+
+/* contact pill — gradient fill, heavy hover + press */
+.contact-pill-grad {
+  @apply relative overflow-hidden;
+  transition: transform 0.1s ease, filter 0.2s ease, box-shadow 0.2s ease;
+}
+.contact-pill-grad:active {
+  transform: scale(0.92);
+  filter: saturate(1.4);
+}
+@media (hover: hover) {
+  .contact-pill-grad:hover {
+    filter: brightness(1.2) saturate(1.3);
+    box-shadow: 0 0 28px color-mix(in srgb, #F27F01 70%, transparent),
+      0 0 50px rgba(255,185,36,0.25);
+  }
+}
 
 /* generic gradient touch flash — any button/anchor with .grad-touch */
 .grad-touch {
