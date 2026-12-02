@@ -28,7 +28,7 @@ const Button = ({
   const content = (
     <div className="cta-button group size-full">
       <div className="bg-circle" />
-      <p className="text">{text}</p>
+      <p className="text text-grad text-grad-hero text-grad-shimmer">{text}</p>
       <div className="arrow-wrapper">
         <img src={arrowImg} alt={arrowAlt} />
       </div>

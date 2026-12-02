@@ -1731,10 +1731,17 @@ section {
 }
 
 .blog-content a {
-  @apply text-blue-400 underline underline-offset-4 transition-colors;
+  @apply text-grad text-grad-hero font-medium underline underline-offset-4 transition-colors;
   text-underline-offset: 4px;
+  text-decoration-color: color-mix(in srgb, #F34297 55%, transparent);
 }
-.blog-content a:hover { @apply text-blue-300; }
+.blog-content a:hover {
+  filter: brightness(1.2);
+  text-decoration-color: #F34297;
+}
+.blog-content a:active {
+  transform: scale(0.97);
+}
 
 .blog-content pre {
   margin: 1.5rem 0;
@@ -3098,3 +3105,156 @@ html.cat-cursor-on :is(input, textarea, [contenteditable="true"]) {
   background: rgb(30 41 59 / 0.95);
   color: rgb(203 213 225);
 }
+
+/* ============================================================================
+   Japanese gradient vol 1 — vibrant accent palette (light + dark themes)
+   Backgrounds stay dark/light; these gradients power text, hovers, borders
+   ============================================================================ */
+:root {
+  --grad-violet: linear-gradient(135deg, #1B0D5A 0%, #4E27B2 28%, #C469CC 55%, #F19D9C 80%, #B22F68 100%);
+  --grad-peach: linear-gradient(135deg, #C637A0 0%, #FB81A2 28%, #FFDAB0 55%, #F79D67 80%, #C6382A 100%);
+  --grad-sakura: linear-gradient(135deg, #F460A3 0%, #FFAFC8 28%, #FBEBEA 55%, #F7AD8B 80%, #13786E 100%);
+  --grad-lagoon: linear-gradient(135deg, #256BCE 0%, #6CCCED 28%, #CBFAF0 55%, #39CDC2 80%, #004C8D 100%);
+  --grad-sunflower: linear-gradient(135deg, #FFF5CA 0%, #FFE46D 28%, #FFB924 55%, #F27F01 80%, #C34706 100%);
+  --grad-bamboo: linear-gradient(135deg, #015036 0%, #539859 28%, #DDE793 55%, #78BE50 80%, #04463F 100%);
+  --grad-camellia: linear-gradient(135deg, #9674C9 0%, #EE77A4 28%, #FF9B6D 55%, #DC332F 80%, #740024 100%);
+  --grad-orchid: linear-gradient(135deg, #440F6C 0%, #9F0E99 28%, #F34297 55%, #FC887B 80%, #612599 100%);
+  --grad-star: linear-gradient(135deg, #091131 0%, #2C2C84 28%, #ACA0E5 55%, #3B4895 80%, #091741 100%);
+  --grad-hero: linear-gradient(135deg, #F34297 0%, #FB81A2 22%, #FFE46D 45%, #6CCCED 68%, #39CDC2 90%, #004C8D 100%);
+}
+
+/* gradient text — works on both themes via background-clip: text */
+.text-grad {
+  @apply bg-clip-text text-transparent;
+  background-size: 200% 200%;
+}
+.text-grad-violet { background-image: var(--grad-violet); }
+.text-grad-peach { background-image: var(--grad-peach); }
+.text-grad-sakura { background-image: var(--grad-sakura); }
+.text-grad-lagoon { background-image: var(--grad-lagoon); }
+.text-grad-sunflower { background-image: var(--grad-sunflower); }
+.text-grad-bamboo { background-image: var(--grad-bamboo); }
+.text-grad-camellia { background-image: var(--grad-camellia); }
+.text-grad-orchid { background-image: var(--grad-orchid); }
+.text-grad-star { background-image: var(--grad-star); }
+.text-grad-hero { background-image: var(--grad-hero); }
+
+/* shimmer animation on gradient text */
+@keyframes grad-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+.text-grad-shimmer {
+  animation: grad-shift 7s ease infinite;
+}
+
+/* gradient backgrounds (cards / pills / buttons) */
+.bg-grad-violet { background-image: var(--grad-violet); }
+.bg-grad-peach { background-image: var(--grad-peach); }
+.bg-grad-sakura { background-image: var(--grad-sakura); }
+.bg-grad-lagoon { background-image: var(--grad-lagoon); }
+.bg-grad-sunflower { background-image: var(--grad-sunflower); }
+.bg-grad-bamboo { background-image: var(--grad-bamboo); }
+.bg-grad-camellia { background-image: var(--grad-camellia); }
+.bg-grad-orchid { background-image: var(--grad-orchid); }
+.bg-grad-star { background-image: var(--grad-star); }
+
+.border-grad-violet { border-image: var(--grad-violet) 1; }
+.border-grad-peach { border-image: var(--grad-peach) 1; }
+.border-grad-lagoon { border-image: var(--grad-lagoon) 1; }
+
+/* ============================================================================
+   Blog headings (# and ##) — colorful gradient text for readability
+   ============================================================================ */
+.blog-content h1,
+.blog-content h2,
+.blog-content h3,
+.blog-content h4 {
+  @apply text-grad text-grad-hero text-grad-shimmer;
+  /* keep a readable stroke-like contrast on very light themes */
+  text-shadow: 0 0 10px rgba(0,0,0,0.35);
+}
+.dark .blog-content h1,
+.dark .blog-content h2,
+.dark .blog-content h3,
+.dark .blog-content h4 {
+  text-shadow: 0 0 14px rgba(255,255,255,0.35);
+}
+
+/* heading hash links pick up the same gradient */
+.blog-content .heading-hash {
+  color: inherit;
+  text-shadow: none;
+}
+
+/* ============================================================================
+   Interactive surfaces — heavy color on hover / press / hold, mobile + desktop
+   ============================================================================ */
+
+/* primary CTA buttons — gradient fill, glow on hover, scale on press */
+.cta-btn-grad {
+  @apply relative inline-flex items-center justify-center overflow-hidden rounded-full font-semibold;
+  border: none;
+  box-shadow: 0 0 0 1px rgba(255,255,255,0.25);
+  transition: transform 0.1s ease, filter 0.2s ease, box-shadow 0.2s ease;
+}
+@media (hover: hover) {
+  .cta-btn-grad:hover {
+    filter: brightness(1.15) saturate(1.25);
+    box-shadow: 0 0 24px color-mix(in srgb, #F34297 60%, transparent),
+      0 0 45px rgba(255,255,255,0.15);
+  }
+}
+.cta-btn-grad:active {
+  transform: scale(0.94);
+  filter: saturate(1.4);
+}
+
+/* nav links & action pills — gradient underline on hover */
+.nav-grad-link {
+  @apply relative text-foreground transition-colors;
+}
+.nav-grad-link::after {
+  content: "";
+  position: absolute; left: 0; right: 0; bottom: -2px; height: 2px;
+  background: var(--grad-hero);
+  transform: scalex(0);
+  transform-origin: center;
+  transition: transform 0.25s ease;
+  border-radius: 2px 2px 0 0;
+}
+@media (hover: hover) {
+  .nav-grad-link:hover::after { transform: scalex(1); }
+}
+.nav-grad-link:active { color: color-mix(in srgb, var(--foreground) 80%, black); }
+
+/* generic gradient touch flash — any button/anchor with .grad-touch */
+.grad-touch {
+  @apply active:scale-95 transition-transform duration-100;
+}
+@media (hover: hover) {
+  .grad-touch:hover {
+    filter: brightness(1.12);
+  }
+}
+
+/* ============================================================================
+   Hero SVG text container — replaces flat HTML text with gradient SVG
+   ============================================================================ */
+.hero-svg-text {
+  width: 100%;
+  max-width: 640px;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 2px 12px rgba(0,0,0,0.35));
+}
+.dark .hero-svg-text {
+  filter: drop-shadow(0 2px 16px rgba(255,255,255,0.25));
+}
+.hero-svg-text text {
+  font-family: var(--font-heading);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+.hero-svg-text .grad-stop { animation: grad-shift 8s ease infinite; }
