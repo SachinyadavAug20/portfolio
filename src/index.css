@@ -1731,26 +1731,29 @@ section {
 }
 
 .blog-content a {
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: transparent;
-  background-size: 200% 200%;
-  background-image: var(--grad-hero);
-  animation: grad-shift 7s ease infinite;
-  font-weight: 500;
+  color: #004C8D;
   text-decoration: underline;
   text-underline-offset: 4px;
-  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-backdrop-filter;
-  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-  transition-duration: 0.15s;
-  text-decoration-color: color-mix(in srgb, #F34297 55%, transparent);
+  text-decoration-color: color-mix(in srgb, #004C8D 55%, transparent);
+  transition: color 0.15s ease, text-decoration-color 0.15s ease;
 }
 .blog-content a:hover {
-  filter: brightness(1.2);
-  text-decoration-color: #F34297;
+  color: #6CCCED;
+  text-decoration-color: #004C8D;
 }
 .blog-content a:active {
-  transform: scale(0.97);
+  color: #39CDC2;
+  transform: none;
+}
+.dark .blog-content a {
+  color: #6CCCED;
+}
+.dark .blog-content a:hover {
+  color: #CBFAF0;
+  text-decoration-color: #6CCCED;
+}
+.dark .blog-content a:active {
+  color: #256BCE;
 }
 
 .blog-content pre {
@@ -3177,53 +3180,35 @@ html.cat-cursor-on :is(input, textarea, [contenteditable="true"]) {
 .border-grad-lagoon { border-image: var(--grad-lagoon) 1; }
 
 /* ============================================================================
-   Blog headings (# and ##) — per-level colorful gradient text for readability
-   Backgrounds stay dark/light; only the type picks up Japanese gradient vol 1
+   Blog headings (# and ##) — fine touch of color, simple and readable
+   Solid accent from Japanese gradient vol 1 palette; no blur, no shimmer.
    ============================================================================ */
 .blog-content h1 {
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: transparent;
-  background-size: 200% 200%;
-  background-image: var(--grad-hero);
-  animation: grad-shift 7s ease infinite;
-  text-shadow: 0 0 10px rgba(0,0,0,0.35);
+  color: #004C8D;
 }
 .blog-content h2 {
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: transparent;
-  background-size: 200% 200%;
-  background-image: var(--grad-violet);
-  animation: grad-shift 8s ease infinite;
-  text-shadow: 0 0 10px rgba(0,0,0,0.35);
+  color: #4E27B2;
 }
 .blog-content h3 {
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: transparent;
-  background-size: 200% 200%;
-  background-image: var(--grad-peach);
-  animation: grad-shift 9s ease infinite;
-  text-shadow: 0 0 10px rgba(0,0,0,0.35);
+  color: #F27F01;
 }
 .blog-content h4 {
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: transparent;
-  background-size: 200% 200%;
-  background-image: var(--grad-lagoon);
-  animation: grad-shift 10s ease infinite;
-  text-shadow: 0 0 10px rgba(0,0,0,0.35);
+  color: #C469CC;
 }
-.dark .blog-content h1,
-.dark .blog-content h2,
-.dark .blog-content h3,
+.dark .blog-content h1 {
+  color: #6CCCED;
+}
+.dark .blog-content h2 {
+  color: #C469CC;
+}
+.dark .blog-content h3 {
+  color: #FFE46D;
+}
 .dark .blog-content h4 {
-  text-shadow: 0 0 14px rgba(255,255,255,0.35);
+  color: #FFAFC8;
 }
 
-/* heading hash links pick up the same gradient */
+/* heading hash links pick up the same color */
 .blog-content .heading-hash {
   color: inherit;
   text-shadow: none;
