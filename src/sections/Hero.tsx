@@ -1,7 +1,10 @@
 import { useRef } from "react";
+import { words } from "../../constants/";
 import AnimatedCounter from "../components/AnimatedCounter";
 import Button from "../components/Button";
 import { lazy, Suspense } from "react";
+import RevolvingWords from "../components/RevolvingWords";
+import FlickeringText from "../components/FlickeringText";
 import { useNearViewport } from "../hooks/useNearViewport";
 import { useReducedMotion } from "../hooks/useReducedMotion";
 import { useIdleReady } from "../hooks/useIdleReady";
@@ -17,65 +20,8 @@ const HeroExperience = lazy(
   () => import("../components/HeroModels/HeroExperience"),
 );
 
-/* The hero title is rendered as SVG text so every glyph can carry the
-   Japanese-gradient vol 1 fill, a shimmer animation, and a crisp drop
-   shadow that pops on both dark and light themes. */
-const HeroTitle = () => (
-  <svg
-    className="hero-svg-text"
-    viewBox="0 0 640 320"
-    xmlns="http://www.w3.org/2000/svg"
-    aria-label="Sachin Yadav — Engineer"
-    role="img"
-  >
-    <defs>
-      <linearGradient id="heroGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stopColor="#F34297" className="grad-stop" />
-        <stop offset="22%" stopColor="#FB81A2" className="grad-stop" />
-        <stop offset="45%" stopColor="#FFE46D" className="grad-stop" />
-        <stop offset="68%" stopColor="#6CCCED" className="grad-stop" />
-        <stop offset="90%" stopColor="#39CDC2" className="grad-stop" />
-        <stop offset="100%" stopColor="#004C8D" className="grad-stop" />
-      </linearGradient>
-      <filter id="heroGlow" x="-20%" y="-20%" width="140%" height="140%">
-        <feGaussianBlur stdDeviation="14" result="blur" />
-        <feComposite in="SourceGraphic" in2="blur" operator="over" />
-      </filter>
-    </defs>
-    <text
-      x="50%"
-      y="42%"
-      textAnchor="middle"
-      className="text-[44px] sm:text-[64px] md:text-[80px] xl:text-[100px] font-black fill-current"
-      fill="url(#heroGrad)"
-      filter="url(#heroGlow)"
-    >
-      Engineering
-    </text>
-    <text
-      x="50%"
-      y="72%"
-      textAnchor="middle"
-      className="text-[20px] sm:text-[26px] md:text-[32px] font-semibold fill-current tracking-tight"
-      fill="url(#heroGrad)"
-      opacity={0.85}
-    >
-      into Seamless Experiences
-    </text>
-    <text
-      x="50%"
-      y="90%"
-      textAnchor="middle"
-      className="text-[12px] sm:text-[14px] font-medium fill-current tracking-wider"
-      fill="url(#heroGrad)"
-      opacity={0.6}
-      letter-spacing="0.15em"
-    >
-      Full-Stack &bull; 3D Web &bull; Systems
-    </text>
-  </svg>
-);
-
+/* The hero title is rendered as HTML text so every glyph can carry the
+   Japanese-gradient vol 1 fill with a slow shimmer, readable on dark bg. */
 const Hero = () => {
   const sectionRef = useRef<HTMLElement>(null);
   const reduced = useReducedMotion();
@@ -87,8 +33,8 @@ const Hero = () => {
   useGSAP(
     () => {
       if (!reduced) {
-        // SVG title rises in on load
-        gsap.from(".hero-svg-text", {
+        // Hero title rises in on load
+        gsap.from(".hero-text h1, .hero-text h2", {
           y: 30,
           opacity: 0,
           duration: 0.7,
@@ -146,7 +92,16 @@ const Hero = () => {
         <header className="flex flex-col w-full xl:w-[50%] 2xl:w-[50%] px-5 md:pl-20 md:pr-4 pt-20 sm:pt-24 md:pt-32">
           <div className="flex flex-col gap-6 sm:gap-7">
             <div className="hero-text relative z-10">
-              <HeroTitle />
+              <h1 className="text-grad text-grad-hero text-grad-shimmer">
+                <FlickeringText>Engineering </FlickeringText>
+                <RevolvingWords items={words} />
+              </h1>
+              <h2 className="text-grad text-grad-hero text-grad-shimmer">
+                <FlickeringText>into Seamless Experiences</FlickeringText>
+              </h2>
+              <h2 className="text-grad text-grad-hero text-grad-shimmer">
+                <FlickeringText>that Perform at scale</FlickeringText>
+              </h2>
             </div>
             <p className="hero-sub text-sm sm:text-[15px] md:text-base font-light text-zinc-600 dark:text-zinc-400 leading-relaxed max-w-xl relative z-10 tracking-normal">
               Hi, I&apos;m <span className="text-grad text-grad-hero font-medium">Sachin</span>, a 2nd Year Computer Engineering undergraduate building high-performance systems, backend APIs, and interactive 3D web experiences.
