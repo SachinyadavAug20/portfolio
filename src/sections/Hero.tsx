@@ -92,19 +92,19 @@ const Hero = () => {
         <header className="flex flex-col w-full xl:w-[50%] 2xl:w-[50%] px-5 md:pl-20 md:pr-4 pt-20 sm:pt-24 md:pt-32">
           <div className="flex flex-col gap-6 sm:gap-7">
             <div className="hero-text relative z-10">
-              <h1 className="text-grad text-grad-hero text-grad-shimmer">
+              <h1 className="text-foreground">
                 <FlickeringText>Engineering </FlickeringText>
                 <RevolvingWords items={words} />
               </h1>
-              <h2 className="text-grad text-grad-hero text-grad-shimmer">
+              <h2 className="text-foreground">
                 <FlickeringText>into Seamless Experiences</FlickeringText>
               </h2>
-              <h2 className="text-grad text-grad-hero text-grad-shimmer">
+              <h2 className="text-foreground">
                 <FlickeringText>that Perform at scale</FlickeringText>
               </h2>
             </div>
             <p className="hero-sub text-sm sm:text-[15px] md:text-base font-light text-zinc-600 dark:text-zinc-400 leading-relaxed max-w-xl relative z-10 tracking-normal">
-              Hi, I&apos;m <span className="text-grad text-grad-hero font-medium">Sachin</span>, a 2nd Year Computer Engineering undergraduate building high-performance systems, backend APIs, and interactive 3D web experiences.
+              Hi, I&apos;m <span className="font-medium">Sachin</span>, a 2nd Year Computer Engineering undergraduate building high-performance systems, backend APIs, and interactive 3D web experiences.
             </p>
             <div className="flex flex-col sm:flex-row items-center gap-3 sm:gap-4 z-10 w-full sm:w-auto">
               <Button
