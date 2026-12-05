@@ -21,6 +21,8 @@ import { useReducedMotion } from "../hooks/useReducedMotion";
 import { scrollToY } from "../lib/smoothScroll";
 import remarkObsidianImages from "../blog/remark-obsidian-images";
 import { rehypeMermaid } from "../blog/rehype-mermaid";
+import { rehypeRunnable } from "../blog/rehype-runnable";
+import RunCodeBlock from "../components/RunCodeBlock";
 import rehypePrism from "rehype-prism-plus/common";
 import { refractor } from "refractor";
 import refractorJsx from "refractor/jsx";
@@ -363,6 +365,21 @@ const CodeBlock = ({ children, className, ...props }: any) => {
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
+
+  /* ```run-python fences carry data-run (rehype-runnable) — the block gets a
+     Run button and a console panel instead of sitting still */
+  const runLang = props["data-run"];
+  if (typeof runLang === "string") {
+    return (
+      <RunCodeBlock
+        lang={runLang}
+        source={extractText(children)}
+        preProps={{ ...props, "data-run": runLang }}
+      >
+        {children}
+      </RunCodeBlock>
+    );
+  }
 
   return (
     <div className="relative group">
@@ -805,6 +822,9 @@ const BlogPost = () => {
   const rehypePlugins = useMemo<NonNullable<MdProps["rehypePlugins"]>>(
     () => {
       const plugins: NonNullable<MdProps["rehypePlugins"]> = [rehypeMermaid];
+      /* before prism: it strips `run-` from the fence's language so the
+         python grammar is what gets highlighted */
+      plugins.push(rehypeRunnable);
       if (needsRaw && rawPlugin) plugins.push(rawPlugin);
       plugins.push([rehypePrism, { ignoreMissing: true }]);
       return plugins;

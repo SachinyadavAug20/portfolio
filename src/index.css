@@ -1787,6 +1787,93 @@ section {
   color: inherit;
 }
 
+/* --- runnable snippet (```run-python) -------------------------------------
+   The console docks under the code, so the pre hands its bottom margin to the
+   wrapper that holds both; the panel mirrors the pre's colors so code and its
+   output read as one card. */
+
+.blog-content pre[data-run] {
+  margin-bottom: 0;
+}
+
+.blog-content .run-console {
+  margin-top: 0.75rem;
+  border: 1px solid color-mix(in srgb, #004c8d 25%, transparent);
+  background: var(--flip-black-100);
+  border-radius: 0.75rem;
+  overflow: hidden;
+}
+.dark .blog-content .run-console {
+  background: #18181b;
+  border-color: color-mix(in srgb, #6ccced 25%, transparent);
+}
+
+.blog-content .run-console-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.4rem 0.7rem;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #004c8d;
+  background: color-mix(in srgb, #004c8d 8%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, #004c8d 18%, transparent);
+}
+.dark .blog-content .run-console-bar {
+  color: #6ccced;
+  background: color-mix(in srgb, #6ccced 8%, transparent);
+  border-bottom-color: color-mix(in srgb, #6ccced 18%, transparent);
+}
+
+.blog-content .run-console-body {
+  padding: 0.7rem 0.9rem 0.85rem;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 22rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.blog-content .run-line-out {
+  margin: 0;
+  color: #004c8d;
+}
+.dark .blog-content .run-line-out {
+  color: #6ccced;
+}
+
+.blog-content .run-line-err {
+  margin: 0.15rem 0 0;
+  color: #b45309;
+}
+.dark .blog-content .run-line-err {
+  color: #fbbf24;
+}
+
+.blog-content .run-error {
+  margin: 0.6rem 0 0;
+  padding: 0.5rem 0.6rem;
+  border-radius: 0.5rem;
+  border: 1px solid color-mix(in srgb, #e11d48 28%, transparent);
+  background: color-mix(in srgb, #e11d48 10%, transparent);
+  color: #be123c;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.dark .blog-content .run-error {
+  color: #fb7185;
+  background: color-mix(in srgb, #e11d48 14%, transparent);
+}
+
 .blog-content blockquote {
   @apply my-8 pl-8;
   border-left: 4px solid #F27F01;
