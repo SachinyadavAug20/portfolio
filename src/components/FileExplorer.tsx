@@ -164,7 +164,7 @@ const FileExplorer = ({ folder, currentPath, onNavigate, dates }: FileExplorerPr
     : [];
 
   return (
-    <div className="mt-8">
+    <div>
       {(breadcrumbs.length > 0 || files.length > 1) && (
       <div className="flex items-center justify-between gap-3 mb-6 flex-wrap">
         {breadcrumbs.length > 0 && (
