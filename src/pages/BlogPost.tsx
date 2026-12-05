@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, useMemo } from "react";
 import { useParams, useSearchParams, Link, useNavigate } from "react-router-dom";
 import { motion } from "motion/react";
-import { ArrowLeft, ArrowRight, Clock, Eye, ChevronDown, Share2, AArrowDown, AArrowUp, X, Link2, FolderOpen, List } from "lucide-react";
+import { ArrowLeft, ArrowRight, Clock, Eye, ChevronDown, Share2, AArrowDown, AArrowUp, X, Link2, FolderOpen, List, TriangleAlert, RefreshCw } from "lucide-react";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import ReactMarkdown from "react-markdown";
@@ -238,37 +238,227 @@ const TableOfContents = ({ headings }: { headings: TocItem[] }) => {
   );
 };
 
+type MermaidMod = typeof import("mermaid");
+type MermaidConfig = Parameters<MermaidMod["default"]["initialize"]>[0];
+
+/* Obsidian runs mermaid loose (html labels, click handlers, its own theme)
+   while the library's browser default is strict — a diagram that is fine in a
+   note can fail to parse here. Try the configs a note is most likely written
+   for before giving up, and when every one fails, say so in the library's own
+   words next to the raw source instead of leaving a blank box. */
+const MERMAID_ATTEMPTS: MermaidConfig[] = [
+  { securityLevel: "loose", theme: "dark" },
+  { securityLevel: "loose", theme: "default" },
+  { securityLevel: "strict", theme: "dark" },
+];
+
+let renderSeq = 0;
+
+/* vault notes carry a BOM, zero-width spaces and CRLF from the editor that
+   wrote them — Obsidian shrugs at all three, mermaid's parser does not */
+function normalizeChart(raw: string): string {
+  return raw
+    .replace(/\uFEFF/g, "")
+    .replace(/\u200B/g, "")
+    .replace(/\r\n?/g, "\n")
+    .trim();
+}
+
+function chartError(err: unknown): string {
+  const fromDiagnostic =
+    err && typeof err === "object" && "str" in err && typeof (err as { str?: unknown }).str === "string";
+  const detail = fromDiagnostic
+    ? (err as { str: string }).str
+    : err instanceof Error
+      ? err.message
+      : String(err);
+  const text = detail
+    .replace(/^Error:\s*/i, "")
+    /* mermaid HTML-escapes the offending line for its own error page; ours
+       renders plain text, so a lone > there would read as markup noise
+       instead of the source it came from */
+    .replace(
+      /&(gt|lt|quot|apos|amp|#39|#x27);/g,
+      (m, name: string) => NAMED_ENTITY[name] ?? m,
+    )
+    .trim();
+  return text.length > 800 ? `${text.slice(0, 797)}…` : text;
+}
+
+const NAMED_ENTITY: Record<string, string> = {
+  gt: ">",
+  lt: "<",
+  quot: '"',
+  apos: "'",
+  amp: "&",
+  "#39": "'",
+  "#x27": "'",
+};
+
+type ChartView =
+  | { phase: "loading"; source: string }
+  | { phase: "ok"; source: string }
+  | { phase: "error"; source: string; message: string };
+
 const MermaidChart = ({ chart }: { chart: string }) => {
-  const ref = useRef<HTMLDivElement>(null);
-  const [Mermaid, setMermaid] = useState<typeof import("mermaid") | null>(null);
+  const hostRef = useRef<HTMLDivElement>(null);
+  const [Mermaid, setMermaid] = useState<MermaidMod | null>(null);
+  const [view, setView] = useState<ChartView>({ phase: "loading", source: "" });
+  const [attempt, setAttempt] = useState(0);
+
+  const source = useMemo(() => normalizeChart(chart), [chart]);
+  /* the result on screen belongs to the source it was produced from: a note
+     navigation that swaps the diagram drops back to the skeleton on its own,
+     with no setState inside an effect */
+  const stale = view.source !== source;
+  const phase: ChartView["phase"] = stale ? "loading" : view.phase;
 
   useEffect(() => {
-    import("mermaid").then((mod) => {
-      mod.default.initialize({ startOnLoad: false, theme: "dark" });
-      setMermaid(mod);
-    });
-  }, []);
+    let dead = false;
+    import("mermaid").then(
+      (m) => {
+        if (!dead) setMermaid(m);
+      },
+      (err) => {
+        if (dead) return;
+        setView({
+          phase: "error",
+          source,
+          message: `mermaid failed to load — ${chartError(err)}`,
+        });
+      },
+    );
+    return () => {
+      dead = true;
+    };
+  }, [source, attempt]);
 
   useEffect(() => {
-    if (Mermaid && ref.current) {
-      ref.current.innerHTML = chart;
-      Mermaid.default.run({ nodes: [ref.current], suppressErrors: true });
-    }
-  }, [Mermaid, chart]);
+    if (!Mermaid || !source) return;
+    const host = hostRef.current;
+    if (!host) return;
+    let dead = false;
+    /* drop whatever the previous source drew */
+    host.innerHTML = "";
 
-  if (!Mermaid) {
-    return <div className="my-4 flex justify-center h-24 bg-black-200 rounded animate-pulse" />;
+    (async () => {
+      /* land after this tick so every state write is asynchronous — the repo
+         forbids synchronous setState in an effect body */
+      await Promise.resolve();
+      let last = "";
+      for (const config of MERMAID_ATTEMPTS) {
+        if (dead) return;
+        const id = `mmd-${++renderSeq}`;
+        try {
+          Mermaid.default.initialize({ startOnLoad: false, ...config });
+          const { svg, bindFunctions } = await Mermaid.default.render(id, source, host);
+          if (!svg.includes("<svg")) throw new Error("mermaid returned an empty diagram");
+          host.innerHTML = svg;
+          bindFunctions?.(host);
+          setView({ phase: "ok", source });
+          return;
+        } catch (err) {
+          last = chartError(err);
+          /* a throw mid-render can leave mermaid's scratch node in the page */
+          document.getElementById(id)?.remove();
+          document.getElementById(`d${id}`)?.remove();
+        }
+      }
+      if (dead) return;
+      host.innerHTML = "";
+      setView({
+        phase: "error",
+        source,
+        message: last || "mermaid could not parse this diagram",
+      });
+    })();
+
+    return () => {
+      dead = true;
+    };
+  }, [Mermaid, source, attempt]);
+
+  const retry = () => {
+    setView({ phase: "loading", source });
+    setAttempt((a) => a + 1);
+  };
+
+  if (!source) {
+    return (
+      <figure
+        data-tts="off"
+        className="my-6 rounded-xl border border-rose-500/30 bg-rose-500/10 px-4 py-3"
+      >
+        <figcaption className="font-mono text-[11px] uppercase tracking-wider text-rose-500">
+          empty diagram
+        </figcaption>
+        <p className="mt-1 text-sm text-white-50/70">
+          This mermaid block is here but has no diagram in it.
+        </p>
+      </figure>
+    );
   }
 
-  return <div ref={ref} className="my-4 flex justify-center" />;
+  if (phase === "error") {
+    const message = view.phase === "error" ? view.message : "";
+    return (
+      <figure
+        data-tts="off"
+        className="my-6 overflow-hidden rounded-xl border border-rose-500/30 bg-rose-500/10"
+      >
+        <figcaption className="flex flex-wrap items-center justify-between gap-2 border-b border-rose-500/25 bg-rose-500/10 px-3 py-2">
+          <span className="flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-rose-500">
+            <TriangleAlert className="size-3.5" />
+            diagram didn't render
+          </span>
+          <button
+            type="button"
+            onClick={retry}
+            title="Try the diagram again"
+            className="flex items-center gap-1 rounded-md border border-rose-500/40 px-2 py-1 text-[11px] text-rose-500 transition-colors hover:bg-rose-500/15"
+          >
+            <RefreshCw className="size-3" />
+            retry
+          </button>
+        </figcaption>
+        <div className="space-y-3 px-3 py-3">
+          <div className="whitespace-pre-wrap break-words font-mono text-xs text-rose-500/90">
+            {message}
+          </div>
+          <div>
+            <p className="mb-1 font-mono text-[10px] uppercase tracking-wider text-white-50/40">
+              source — check it against the note in Obsidian
+            </p>
+            <div className="max-h-56 overflow-auto rounded-lg border border-black-50 bg-black-100/70 p-3 font-mono text-xs text-white-50/70">
+              {source}
+            </div>
+          </div>
+        </div>
+      </figure>
+    );
+  }
+
+  return (
+    <div className="my-4">
+      {phase === "loading" && (
+        <div
+          role="status"
+          aria-label="Rendering diagram"
+          className="flex h-24 animate-pulse justify-center rounded-xl bg-black-200"
+        />
+      )}
+      <div ref={hostRef} className="flex justify-center" />
+    </div>
+  );
 };
 
 /* custom rehype-raw element handled in the markdown component map */
 const mermaidComponents = {
-  "mermaid-diagram": ({ children }: { children?: React.ReactNode }) => {
-    const chart = typeof children === "string" ? children : String(children);
-    return <MermaidChart chart={chart} />;
-  },
+  "mermaid-diagram": ({ children }: { children?: React.ReactNode }) => (
+    /* children may be one string or several text nodes — String() on an array
+       would join them with commas and mangle the diagram */
+    <MermaidChart chart={extractText(children)} />
+  ),
 };
 
 const ImageWithFallback = (props: Record<string, unknown>) => {
