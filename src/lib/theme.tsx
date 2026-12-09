@@ -22,14 +22,14 @@ export interface ThemeContextValue {
 
 const STORAGE_KEY = "theme";
 
-export function getSystemTheme(): Theme {
+function getSystemTheme(): Theme {
   if (typeof window === "undefined") return "dark";
   return window.matchMedia("(prefers-color-scheme: light)").matches
     ? "light"
     : "dark";
 }
 
-export function getInitialTheme(): ThemeSetting {
+function getInitialTheme(): ThemeSetting {
   if (typeof window === "undefined") return "system";
   const stored = localStorage.getItem(STORAGE_KEY);
   if (stored === "light" || stored === "dark" || stored === "system") {
@@ -38,7 +38,7 @@ export function getInitialTheme(): ThemeSetting {
   return "system";
 }
 
-export function applyTheme(resolved: Theme) {
+function applyTheme(resolved: Theme) {
   const root = document.documentElement;
   root.classList.toggle("dark", resolved === "dark");
   root.style.colorScheme = resolved;

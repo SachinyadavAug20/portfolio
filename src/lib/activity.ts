@@ -160,7 +160,9 @@ if (typeof window !== "undefined") {
     ["portfolio:activity", "portfolio:activity:v1", "portfolio:activity:v2", "portfolio:activity:v3", "portfolio:activity:v4"].forEach(
       (k) => localStorage.removeItem(k),
     );
-  } catch {}
+  } catch {
+    /* private mode / storage disabled — legacy keys just stay put */
+  }
 }
 
 type Disk = { t: number; gh?: GithubActivity; lc?: LeetCodeActivity; oss?: GithubOss; cf?: CodeforcesActivity };

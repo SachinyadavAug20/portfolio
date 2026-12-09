@@ -542,7 +542,11 @@ const ImageWithFallback = (props: Record<string, unknown>) => {
   );
 };
 
-const CodeBlock = ({ children, className, ...props }: any) => {
+type CodeBlockProps = React.ComponentPropsWithoutRef<"pre"> & {
+  "data-run"?: string;
+};
+
+const CodeBlock = ({ children, className, ...props }: CodeBlockProps) => {
   const preRef = useRef<HTMLPreElement>(null);
   const [copied, setCopied] = useState(false);
   const lang =
@@ -635,7 +639,7 @@ function extractExcerpt(markdown: string): string {
     .replace(/`[^`]*`/g, "")
     .replace(/!\[.*?\]\(.*?\)/g, "")
     .replace(/!\[\[.*?\]\]/g, "")
-    .replace(/[#*_~>|\[\]`-]/g, "")
+    .replace(/[#*_~>|[\]`-]/g, "")
     .replace(/<[^>]*>/g, "")
     .replace(/\n{2,}/g, " ")
     .replace(/\s+/g, " ")
@@ -1424,7 +1428,8 @@ function extractText(children: React.ReactNode): string {
   if (typeof children === "string") return children;
   if (Array.isArray(children)) return children.map(extractText).join("");
   if (children && typeof children === "object" && "props" in children) {
-    return extractText((children as any).props.children);
+    const el = children as { props?: { children?: React.ReactNode } };
+    return extractText(el.props?.children);
   }
   return "";
 }

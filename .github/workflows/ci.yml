@@ -1,0 +1,195 @@
+# Continuous integration for the portfolio SPA + its Cloudflare Worker.
+#
+# Every job below is the exact command that was verified locally on Node 24 LTS
+# before this file landed, so a red run always means a real regression.
+#
+#   lint        eslint over every .ts/.tsx file (warnings are reported, only
+#               errors fail the build)
+#   typecheck   tsc -b across the app and node configs
+#   test        vitest unit tests
+#   build       content pipeline + tsc + vite bundle, then a wrangler dry run
+#               to prove the Worker still bundles, plus a worker syntax check
+#   hygiene     repo hygiene: no environment files, no build output committed
+#   workflows   actionlint over the files in this directory
+#   audit       npm audit — informational only, see the job comment
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+# A newer push to the same ref cancels the run it supersedes.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  # LTS line — satisfies every engines range in the tree (vite ^20.19||>=22.12,
+  # wrangler >=22, vitest ^22.12||^24||>=26, eslint ^22.13||>=24)
+  NODE_VERSION: "24"
+  # Install scripts of transitive deps (sharp's, in particular) are skipped:
+  # every native binary ships as a platform-specific optional package, and the
+  # scripts only re-download or rebuild what is already there. This also keeps
+  # arbitrary postinstall code out of CI.
+  NPM_FLAGS: --ignore-scripts
+
+jobs:
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci ${{ env.NPM_FLAGS }}
+
+      - name: Run ESLint
+        run: npm run lint
+
+  typecheck:
+    name: Typecheck
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci ${{ env.NPM_FLAGS }}
+
+      - name: Run TypeScript
+        run: npm run typecheck
+
+  test:
+    name: Unit tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci ${{ env.NPM_FLAGS }}
+
+      - name: Run vitest
+        run: npm test
+
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci ${{ env.NPM_FLAGS }}
+
+      - name: Build site and Worker
+        # generate-graph.js / generate-sitemap.js read the public GitHub API;
+        # the job token keeps them well inside the rate limit. Both scripts
+        # degrade gracefully, so a throttled run still builds.
+        run: npm run build
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Check the Worker parses
+        run: node --check src/worker.js
+
+      - name: Bundle the Worker (wrangler dry run)
+        # Bundles dist/_worker.js and prints the resolved bindings without
+        # deploying anything — catches a broken Worker before it ships.
+        run: npx wrangler deploy --dry-run
+
+  hygiene:
+    name: Repo hygiene
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Refuse committed environment files
+        run: |
+          bad=$(git ls-files -- '.env*' '.dev.vars*' | grep -vE '^(\.env\.example|\.dev\.vars\.example)$' || true)
+          if [ -n "$bad" ]; then
+            echo "::error::Environment/secret files must never be committed:$bad"
+            exit 1
+          fi
+          echo "No environment files are tracked."
+
+      - name: Refuse committed build output
+        run: |
+          bad=$(git ls-files -- 'dist/*' 'node_modules/*' '.wrangler/*' || true)
+          if [ -n "$bad" ]; then
+            echo "::error::Build output is gitignored and must not be committed:$bad"
+            exit 1
+          fi
+          echo "No build output is tracked."
+
+  workflows:
+    name: Workflow lint
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Install actionlint
+        # Pinned: the same version this file was validated with locally.
+        run: |
+          curl -sSLf "https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_linux_amd64.tar.gz" -o "$RUNNER_TEMP/actionlint.tar.gz"
+          tar -xzf "$RUNNER_TEMP/actionlint.tar.gz" -C "$RUNNER_TEMP" actionlint
+          "$RUNNER_TEMP/actionlint" --version
+
+      - name: Lint workflows
+        run: '"$RUNNER_TEMP/actionlint"'
+
+  audit:
+    name: Dependency audit
+    # Informational: the tree carries known advisories in transitive dev deps
+    # (sharp/miniflare). This job reports them without blocking the pipeline —
+    # flip this to false once `npm audit fix` has been run and the lockfile is
+    # clean.
+    continue-on-error: true
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci ${{ env.NPM_FLAGS }}
+
+      - name: Report advisories (high and critical)
+        run: npm audit --audit-level=high

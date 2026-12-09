@@ -24,7 +24,9 @@ const dayKey = (d) => d.toISOString().slice(0, 10);
 
 /* counts come from the tooltip text ("7 contributions on November 23rd."),
    the cells themselves only carry a 0–4 bucket */
-function parseContributions(html) {
+/* named export so the contribution-calendar parser is unit-testable; the
+   Worker runtime only ever reads the default export below */
+export function parseContributions(html) {
   const tips = new Map();
   const tipRe =
     /for="contribution-day-component-(\d+-\d+)"[^>]*>([^<]+)<\/tool-tip>/g;

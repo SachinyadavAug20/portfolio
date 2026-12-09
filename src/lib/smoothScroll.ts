@@ -70,7 +70,7 @@ export function scrollToY(top: number, immediate = false) {
 
 export function scrollToTarget(target: string | HTMLElement | number, immediate = false, offset = 0) {
   if (lenis) {
-    lenis.scrollTo(target as any, { offset, immediate, duration: immediate ? undefined : 0.9 });
+    lenis.scrollTo(target, { offset, immediate, duration: immediate ? undefined : 0.9 });
     return;
   }
   if (typeof target === "number") {
@@ -83,8 +83,16 @@ export function scrollToTarget(target: string | HTMLElement | number, immediate 
   }
 }
 
+declare global {
+  interface Window {
+    /* debug hooks the in-page console can call (see src/blog/pythonRunner) */
+    __scrollToY?: typeof scrollToY;
+    __scrollToTarget?: typeof scrollToTarget;
+  }
+}
+
 if (typeof window !== "undefined") {
-  (window as any).__scrollToY = scrollToY;
-  (window as any).__scrollToTarget = scrollToTarget;
+  window.__scrollToY = scrollToY;
+  window.__scrollToTarget = scrollToTarget;
 }
 
