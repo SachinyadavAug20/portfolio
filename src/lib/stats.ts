@@ -2,15 +2,18 @@ import { OPEN_SOURCE_PRS } from "../data/openSourcePrs";
 
 const GITHUB_USER = "SachinyadavAug20";
 const FALLBACK_LEETCODE = 150;
-const FALLBACK_GIT = 500;
+/* floor used by the Worker's own fallback calendar (src/worker.js) */
+const FALLBACK_CONTRIBUTIONS = 2595;
 const FALLBACK_PRS = OPEN_SOURCE_PRS.length;
 const CACHE_TTL = 30 * 60 * 1000;
-const PERSIST_KEY = "portfolio:live-stats";
+/* v2: the old key cached the all-time commit count for 6h — bump to invalidate */
+const PERSIST_KEY = "portfolio:live-stats:v2";
 const PERSIST_TTL = 6 * 60 * 60 * 1000;
 
 export interface LiveStats {
   leetcodeSolved: number;
-  gitCommits: number;
+  /** "contributions in the last year" — same figure GitHub shows on the profile */
+  contributions: number;
   openSourcePrs: number;
 }
 
@@ -49,15 +52,15 @@ export function fetchLiveStats(): Promise<LiveStats> {
   const persisted = readPersisted();
   const cachedLeetcode =
     persisted && typeof persisted.leetcodeSolved === "number" ? persisted.leetcodeSolved : null;
-  const cachedGit =
-    persisted && typeof persisted.gitCommits === "number" ? persisted.gitCommits : null;
+  const cachedContributions =
+    persisted && typeof persisted.contributions === "number" ? persisted.contributions : null;
   const cachedPrs =
     persisted && typeof persisted.openSourcePrs === "number" ? persisted.openSourcePrs : null;
 
-  if (cachedLeetcode !== null && cachedGit !== null && cachedPrs !== null) {
+  if (cachedLeetcode !== null && cachedContributions !== null && cachedPrs !== null) {
     const promise = Promise.resolve({
       leetcodeSolved: cachedLeetcode,
-      gitCommits: cachedGit,
+      contributions: cachedContributions,
       openSourcePrs: cachedPrs,
     });
     cached = { at: Date.now(), promise };
@@ -66,17 +69,18 @@ export function fetchLiveStats(): Promise<LiveStats> {
 
   const promise = Promise.allSettled([
     cachedLeetcode !== null ? Promise.resolve(cachedLeetcode) : fetchLeetcodeSolved(),
-    cachedGit !== null ? Promise.resolve(cachedGit) : fetchGitCommits(),
+    cachedContributions !== null ? Promise.resolve(cachedContributions) : fetchContributions(),
     cachedPrs !== null ? Promise.resolve(cachedPrs) : fetchGitPrs(),
-  ]).then(([leetcode, git, prs]) => {
+  ]).then(([leetcode, contributions, prs]) => {
     const stats: LiveStats = {
       leetcodeSolved:
         leetcode.status === "fulfilled" ? leetcode.value : FALLBACK_LEETCODE,
-      gitCommits: git.status === "fulfilled" ? git.value : FALLBACK_GIT,
+      contributions:
+        contributions.status === "fulfilled" ? contributions.value : FALLBACK_CONTRIBUTIONS,
       openSourcePrs: prs.status === "fulfilled" ? prs.value : FALLBACK_PRS,
     };
     if (leetcode.status === "fulfilled") writePersisted({ leetcodeSolved: stats.leetcodeSolved });
-    if (git.status === "fulfilled") writePersisted({ gitCommits: stats.gitCommits });
+    if (contributions.status === "fulfilled") writePersisted({ contributions: stats.contributions });
     if (prs.status === "fulfilled") writePersisted({ openSourcePrs: stats.openSourcePrs });
     return stats;
   });
@@ -93,15 +97,15 @@ function fetchLeetcodeSolved(): Promise<number> {
   });
 }
 
-async function fetchGitCommits(): Promise<number> {
-  const url = `https://api.github.com/search/commits?q=author:${GITHUB_USER}&per_page=1`;
-  const res = await fetch(url, {
-    headers: { Accept: "application/vnd.github.cloak-preview" },
-  });
-  if (!res.ok) throw new Error(`GitHub API: ${res.status}`);
+/* "N contributions in the last year" — the Worker scrapes GitHub's profile
+   calendar, so this is the exact figure shown on the profile (rolling
+   today → 1 year ago window), not an all-time commit count. */
+async function fetchContributions(): Promise<number> {
+  const res = await fetch("/api/github/contributions");
+  if (!res.ok) throw new Error(`GitHub contributions API: ${res.status}`);
   const data = await res.json();
-  if (typeof data.total_count !== "number") throw new Error("GitHub API: unexpected response");
-  return data.total_count;
+  if (typeof data.total !== "number") throw new Error("GitHub contributions API: unexpected response");
+  return data.total;
 }
 
 async function fetchGitPrs(): Promise<number> {

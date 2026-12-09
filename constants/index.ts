@@ -44,7 +44,7 @@ export const counterItems: counterItem[] = [
   },
   {
     value: 500,
-    text: "Git Commits",
+    text: "Contributions",
     suffix: "+",
     url: "https://github.com/SachinyadavAug20#contributions-calendar",
   },

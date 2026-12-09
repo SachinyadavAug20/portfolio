@@ -123,7 +123,7 @@ const AnimatedCounter = () => {
   const [items, setItems] = useState(() =>
     counterItems.map((item) =>
       item.text === "Problems Solved" ||
-      item.text === "Git Commits" ||
+      item.text === "Contributions" ||
       item.text === "Open-Source PRs"
         ? { ...item, value: 0 }
         : item,
@@ -135,7 +135,7 @@ const AnimatedCounter = () => {
       setItems((prev) =>
         prev.map((item) => {
           if (item.text === "Problems Solved") return { ...item, value: stats.leetcodeSolved };
-          if (item.text === "Git Commits") return { ...item, value: stats.gitCommits };
+          if (item.text === "Contributions") return { ...item, value: stats.contributions };
           if (item.text === "Open-Source PRs") return { ...item, value: stats.openSourcePrs };
           return item;
         }),
