@@ -1,5 +1,4 @@
 import { scrollToY } from "../lib/smoothScroll";
-import { useMagnetic } from "../hooks/useMagnetic";
 
 interface Props {
   text: string;
@@ -10,6 +9,8 @@ interface Props {
   rel?: string;
   arrowImg?: string;
   arrowAlt?: string;
+  /** solid (default) = filled accent; ghost = hairline outline, fills on hover */
+  variant?: "solid" | "ghost";
 }
 
 const Button = ({
@@ -21,12 +22,12 @@ const Button = ({
   rel,
   arrowImg = "/images/arrow-down.svg",
   arrowAlt = "arrow",
+  variant = "solid",
 }: Props) => {
-  const buttonMagneticRef = useMagnetic<HTMLButtonElement>();
-  const anchorMagneticRef = useMagnetic<HTMLAnchorElement>();
+  const ghost = variant === "ghost" ? " cta-button--ghost" : "";
 
   const content = (
-    <div className="cta-button group size-full">
+    <div className={`cta-button group size-full${ghost}`}>
       <div className="bg-circle" />
       <p className="text">{text}</p>
       <div className="arrow-wrapper">
@@ -38,7 +39,6 @@ const Button = ({
   if (href) {
     return (
       <a
-        ref={anchorMagneticRef}
         href={href}
         target={target ?? "_blank"}
         rel={rel ?? "noreferrer"}
@@ -51,13 +51,12 @@ const Button = ({
 
   return (
     <button
-      ref={buttonMagneticRef}
       type="button"
       className={`cta-wrapper appearance-none select-none ${className}`}
       onClick={() => {
         const targetEl = document.getElementById(id);
         if (targetEl && id) {
-          const offset = 72;
+          const offset = 84;
           const top =
             targetEl.getBoundingClientRect().top + window.scrollY - offset;
           scrollToY(top);

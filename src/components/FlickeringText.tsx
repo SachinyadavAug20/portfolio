@@ -6,15 +6,11 @@ import { useReducedMotion } from "../hooks/useReducedMotion";
 interface FlickeringTextProps {
   children: string;
   className?: string;
-  glowColor?: string;
-  glowIntensity?: number;
 }
 
 const FlickeringText = ({
   children,
   className = "",
-  glowColor = "rgba(98, 224, 255, 0.8)",
-  glowIntensity = 1,
 }: FlickeringTextProps) => {
   const ref = useRef<HTMLSpanElement>(null);
   const reduced = useReducedMotion();
@@ -69,8 +65,7 @@ const FlickeringText = ({
           tl.to(
             char,
             {
-              opacity: gsap.utils.random(0.4, 1),
-              textShadow: `0 0 ${gsap.utils.random(10, 24) * glowIntensity}px ${glowColor}`,
+              opacity: gsap.utils.random(0.55, 1),
               duration: gsap.utils.random(0.1, 0.18),
               ease: "power2.inOut",
             },
@@ -79,8 +74,7 @@ const FlickeringText = ({
           tl.to(
             char,
             {
-              opacity: gsap.utils.random(0, 0.3),
-              textShadow: "none",
+              opacity: gsap.utils.random(0.15, 0.4),
               duration: gsap.utils.random(0.1, 0.16),
               ease: "power2.inOut",
             },
@@ -92,21 +86,10 @@ const FlickeringText = ({
           char,
           {
             opacity: 1,
-            textShadow: `0 0 ${3 * glowIntensity}px ${glowColor}`,
             duration: 0.35,
             ease: "power3.out",
           },
           base + flashes * 0.18 + 0.1,
-        );
-
-        tl.to(
-          char,
-          {
-            textShadow: "none",
-            duration: 0.6,
-            ease: "power1.inOut",
-          },
-          base + flashes * 0.18 + 0.45,
         );
       });
 

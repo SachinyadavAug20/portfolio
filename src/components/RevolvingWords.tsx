@@ -7,7 +7,6 @@ type Word = { text: string; imgPath: string };
 const TICK = 0.32;
 const DWELL = 0.28;
 const END_PAUSE = 0.65;
-const BLUR = 8;
 
 const RevolvingWords = ({ items }: { items: Word[] }) => {
   const anchorRef = useRef<HTMLSpanElement>(null);
@@ -42,9 +41,8 @@ const RevolvingWords = ({ items }: { items: Word[] }) => {
       tl.set(reel, { y: -startC * step });
 
       if (!reduced) {
-        // Touch devices: skip the per-tick blur tweens (filter animation is a
-        // paint op, not a composite op) — pure translate stays 60fps.
-        const touchOnly = window.matchMedia("(hover: none)").matches;
+        // Smooth vertical reel only — no blur transition (it read as a smear
+        // over the headline); translate is a composite op, so it stays 60fps.
         const stepFn = (dir: 1 | -1) => {
           const sub = gsap.timeline();
           sub.to(reel, {
@@ -52,10 +50,6 @@ const RevolvingWords = ({ items }: { items: Word[] }) => {
             duration: TICK,
             ease: "power3.inOut",
           });
-          if (!touchOnly) {
-            sub.to(reel, { filter: `blur(${BLUR}px)`, duration: TICK / 2, ease: "none" }, 0);
-            sub.to(reel, { filter: "blur(0px)", duration: TICK / 2, ease: "none" }, TICK / 2);
-          }
           tl!.add(sub);
         };
         const dwell = () => tl!.to({}, { duration: DWELL });

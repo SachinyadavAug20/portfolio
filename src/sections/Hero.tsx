@@ -114,6 +114,7 @@ const Hero = () => {
               />
               <Button
                 text="See my resume"
+                variant="ghost"
                 href="https://docs.google.com/document/d/1RFTuBerLRMMHeu0Ac4GvaXu7lUuRUDXo/edit?usp=sharing"
                 arrowImg="/images/arrow-right.svg"
                 arrowAlt="resume link"
