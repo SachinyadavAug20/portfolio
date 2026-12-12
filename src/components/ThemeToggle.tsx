@@ -30,10 +30,10 @@ const ThemeToggle = () => {
         title={`Switch to ${resolvedTheme === "dark" ? "light" : "dark"} mode`}
       >
         <span className="theme-toggle-sun">
-          <Sun className="size-3.5 sm:size-4" />
+          <Sun className="size-4 sm:size-5" />
         </span>
         <span className="theme-toggle-moon">
-          <Moon className="size-3.5 sm:size-4" />
+          <Moon className="size-4 sm:size-5" />
         </span>
         <span className="sr-only">
           Toggle theme (currently {resolvedTheme})

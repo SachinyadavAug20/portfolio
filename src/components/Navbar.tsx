@@ -1,4 +1,4 @@
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useState } from "react";
 import { useLocation, Link } from "react-router-dom";
 import { motion } from "motion/react";
 import { tap } from "../lib/haptics";
@@ -16,101 +16,164 @@ const navLinks = [
   { link: "/links", name: "Links" },
 ];
 
+/* Home sections in document order. The scroll-spy lights the last one to cross
+   the reading line, so the pill tracks where you are, not just the URL — the
+   mobile dock already behaves this way, so both bars tell the same story. */
+const spySections = ["work", "experience", "skills", "contact"];
+
+/* Sliding active pill — critically damped: a state change carries no momentum,
+   so it settles without overshoot (damping ratio 1.0, response ≈ 0.3s). */
+const pillTransition = {
+  type: "spring",
+  stiffness: 480,
+  damping: 44,
+  mass: 0.7,
+} as const;
+
+const isApplePlatform =
+  typeof navigator !== "undefined" &&
+  /mac|iphone|ipad|ipod/i.test(navigator.platform || navigator.userAgent);
+
+interface NavItemProps {
+  link: string;
+  name: string;
+  active: boolean;
+  onNavigate: (e: React.MouseEvent<HTMLAnchorElement>, link: string) => void;
+}
+
+/* Hoisted out of the component: a component recreated during render remounts on
+   every scroll frame, which drops keyboard focus and restarts the pill's layout
+   animation each time the bar re-renders. */
+const NavItem = ({ link, name, active, onNavigate }: NavItemProps) => (
+  <li className="relative">
+    {active && (
+      <motion.span
+        layoutId="nav-active-pill"
+        className="nav-active-pill"
+        transition={pillTransition}
+        aria-hidden="true"
+      />
+    )}
+    <Link
+      to={link}
+      aria-current={active ? "page" : undefined}
+      onClick={(e) => onNavigate(e, link)}
+      className={`nav-link px-2.5 py-2 text-sm font-medium tracking-tight lg:px-3 ${
+        active
+          ? "text-foreground"
+          : "text-zinc-500 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white"
+      }`}
+    >
+      {name}
+    </Link>
+  </li>
+);
+
 const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
-  const { pathname, hash } = useLocation();
-  const isHome = pathname === "/";
-  const contactRef = useRef<HTMLAnchorElement>(null);
-  const lastScrollY = useRef(0);
+  const [activeSection, setActiveSection] = useState("home");
+  const { pathname } = useLocation();
 
-  /* Subtle shadow only when scrolled — navbar stays visible, never slides away */
+  /* One rAF-throttled pass does both jobs: lift the island's material once the
+     page moves under it, and track the section under the reading line. */
   useEffect(() => {
     let ticking = false;
-    const onScroll = () => {
-      if (!ticking) {
-        window.requestAnimationFrame(() => {
-          setScrolled(window.scrollY > 10);
-          lastScrollY.current = window.scrollY;
-          ticking = false;
-        });
-        ticking = true;
+    const measure = () => {
+      ticking = false;
+      setScrolled(window.scrollY > 10);
+      if (pathname !== "/") return;
+      const readingLine = window.innerHeight * 0.35;
+      let current = "home";
+      for (const id of spySections) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= readingLine) current = id;
       }
+      setActiveSection(current);
     };
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(measure);
+    };
+    measure();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, [pathname]);
 
   const isActive = (link: string) => {
-    if (link.startsWith("#")) return hash === link;
-    if (link === "/") return pathname === "/";
+    const cut = link.indexOf("#");
+    if (cut > -1) {
+      const path = link.slice(0, cut) || "/";
+      return pathname === path && activeSection === link.slice(cut + 1);
+    }
+    if (link === "/") return pathname === "/" && activeSection === "home";
     return pathname.startsWith(link);
   };
 
-  const NavbarLink = ({ link, name }: { link: string; name: string }) => {
-    const active = isActive(link);
-    const baseClasses =
-      "relative px-3 sm:px-3.5 py-1.5 text-xs sm:text-sm font-medium tracking-tight rounded-md transition-colors grad-touch";
-    return (
-      <li key={link} className="relative">
-        <a
-          href={link}
-          className={`nav-grad-link ${baseClasses} ${
-            active
-              ? "text-zinc-950 dark:text-white border-b-2 border-b-[var(--nav-accent)] pb-[calc(1.5rem-2px)]"
-              : "text-zinc-500 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white"
-          }`}
-          onClick={(e) => {
-            tap(6);
-            if (link.startsWith("#") && isHome) {
-              e.preventDefault();
-              scrollToTarget(link, false, -60);
-            }
-          }}
-        >
-          <span className="nav-label">{name}</span>
-        </a>
-      </li>
-    );
+  const handleNavigate = (e: React.MouseEvent<HTMLAnchorElement>, link: string) => {
+    tap(6);
+    /* Re-clicking Home on the home page glides back to the top — the router's
+       path fallback would otherwise land there in a single frame. The hash is
+       left alone: the scroll-spy owns the pill, not the URL. */
+    if (link === "/" && pathname === "/") {
+      e.preventDefault();
+      scrollToTarget(0, false, 0);
+    }
   };
 
   return (
     <motion.header
-      className={`navbar fixed top-0 inset-x-0 z-[100] ${scrolled ? "shadow-sm" : ""}`}
-      initial={{ opacity: 0, y: -10 }}
+      className="navbar fixed top-0 inset-x-0 z-[100] px-2 pt-2.5 sm:px-3 sm:pt-3"
+      initial={{ opacity: 0, y: -14 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ type: "spring", stiffness: 340, damping: 30, mass: 0.8 }}
+      transition={{ type: "spring", stiffness: 380, damping: 34, mass: 0.9 }}
     >
       <div
-        className="island-capsule relative flex items-center justify-between px-4 sm:px-6 py-3 sm:py-3.5 md:px-8 pointer-events-auto border-b border-zinc-200/80 dark:border-zinc-800/80 bg-white/80 dark:bg-[#090a0f]/80 backdrop-blur-md"
+        className={`island-capsule mx-auto grid max-w-5xl grid-cols-[1fr_auto_1fr] items-center gap-2.5 rounded-2xl px-2.5 py-2.5 sm:gap-4 sm:rounded-full sm:px-4 sm:py-3 ${
+          scrolled ? "island-scrolled" : ""
+        }`}
       >
-        {/* Hairline accent across the bar */}
-        <div
-          className="pointer-events-none absolute left-0 right-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-[var(--nav-accent)]/50 dark:via-sky-400/40 to-transparent"
-          aria-hidden="true"
-        />
+        {/* Light catching the top edge of the material */}
+        <span className="navbar-hairline" aria-hidden="true" />
 
-        {/* 1. Brand */}
+        {/* 1. Brand — wordmark yields to the links in the crowded md band */}
         <Link
           to="/"
-          onClick={() => tap(6)}
-          className="group flex items-center gap-1 text-foreground hover:text-[var(--nav-accent)] transition-colors"
-          title="Sachin Yadav"
+          aria-label="Sachin Yadav — home"
+          onClick={(e) => handleNavigate(e, "/")}
+          className="navbar-brand justify-self-start"
+          title="Sachin Yadav — home"
         >
-          <span className="font-semibold text-xs sm:text-sm tracking-tight whitespace-nowrap">
-            Sachin <span className="hidden sm:inline">Yadav</span>
+          <span className="navbar-mark" aria-hidden="true">
+            SY
+          </span>
+          <span className="whitespace-nowrap text-sm font-semibold tracking-tight text-foreground md:hidden lg:inline">
+            Sachin<span className="hidden lg:inline"> Yadav</span>
           </span>
         </Link>
 
-        {/* 2. Desktop Navigation Links (visible on md: 768px+) */}
-        <nav className="hidden md:flex items-center gap-6" aria-label="Primary">
-          <ul className="flex items-center gap-0.5">
-            {navLinks.map(NavbarLink)}
+        {/* 2. Desktop navigation (the dock owns screens below md) */}
+        <nav className="hidden justify-self-center md:block" aria-label="Primary">
+          <ul className="flex items-center gap-1">
+            {navLinks.map((item) => (
+              <NavItem
+                key={item.link}
+                link={item.link}
+                name={item.name}
+                active={isActive(item.link)}
+                onNavigate={handleNavigate}
+              />
+            ))}
           </ul>
         </nav>
 
-        {/* 3. Action Cluster */}
-        <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
-          {/* Command Palette button */}
+        {/* 3. Action cluster */}
+        <div className="flex items-center justify-end gap-2">
+          {/* Command palette */}
           <button
             type="button"
             onClick={() => {
@@ -121,34 +184,28 @@ const Navbar = () => {
             aria-label="Open command palette"
             title="Search & commands"
           >
-            <Search className="size-3 text-zinc-500 dark:text-zinc-400 group-hover:text-foreground transition-colors" />
-            <span className="hidden sm:inline font-mono text-[10px] text-zinc-500 dark:text-zinc-400 group-hover:text-foreground transition-colors">
-              {typeof navigator !== "undefined" && /mac|iphone|ipad|ipod/i.test(navigator.platform || navigator.userAgent)}
-                ? "⌘K"
-                : "Ctrl K"
+            <Search
+              className="size-4 text-zinc-500 dark:text-zinc-400 group-hover:text-foreground transition-colors"
+              aria-hidden="true"
+            />
+            <span className="hidden font-mono text-[11px] text-zinc-500 dark:text-zinc-400 group-hover:text-foreground transition-colors lg:inline">
+              {isApplePlatform ? "⌘K" : "Ctrl K"}
             </span>
           </button>
 
-          {/* Theme Toggle */}
           <ThemeToggle />
 
-          {/* Contact Pill (Desktop / Tablet) */}
-          <a
-            ref={contactRef}
-            href="/#contact"
-            className="hidden md:inline-flex items-center justify-center h-8 sm:h-8.5 px-3 sm:px-3.5 rounded-full text-xs font-semibold bg-[#38bdf8] text-[#082f49] hover:bg-[#0ea5e9] hover:shadow-[0_0_18px_rgba(56,189,248,0.45)] transition-all duration-300 active:scale-95 shrink-0"
-            onClick={(e) => {
-              tap(8);
-              if (isHome) {
-                e.preventDefault();
-                scrollToTarget("#contact", false, -60);
-              }
-            }}
-          >
-            <span>Contact</span>
-          </a>
+          {/* Hairline separates the tools from the CTA */}
+          <span className="nav-divider hidden md:block" aria-hidden="true" />
 
-          {/* GitHub Star Pill */}
+          <Link
+            to="/#contact"
+            onClick={(e) => handleNavigate(e, "/#contact")}
+            className="nav-contact hidden md:inline-flex"
+          >
+            Contact
+          </Link>
+
           <GitHubStar />
         </div>
       </div>

@@ -59,6 +59,11 @@ export function refreshSmoothScroll() {
   lenis?.resize();
 }
 
+/** Clearance under the floating navbar island. Matches `scroll-padding-top`
+ * on <html> (5.25rem), so a JS-driven jump and a native hash jump — which
+ * respects scroll-padding — settle in exactly the same place. */
+export const NAV_CLEARANCE = 84;
+
 /** Smooth scroll to a Y offset (falls back to native when Lenis is off). */
 export function scrollToY(top: number, immediate = false) {
   if (lenis) {

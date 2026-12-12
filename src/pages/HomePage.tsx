@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import SEOHead from "../seo/SEOHead";
 import { SITE_TITLE, SITE_DESCRIPTION, SECTION_SEO } from "../seo/config";
 import { buildHomeGraph } from "../lib/schema";
-import { refreshSmoothScroll, scrollToY } from "../lib/smoothScroll";
+import { refreshSmoothScroll, scrollToTarget, NAV_CLEARANCE } from "../lib/smoothScroll";
 import LogoSection from "../components/LogoSection";
 import Contact from "../sections/Contact";
 import ExperienceSection from "../sections/ExperienceSection";
@@ -26,7 +26,8 @@ const HomePage = ({ section }: { section?: string }) => {
     const tryScroll = () => {
       const el = document.getElementById(targetId) || (isSchedule ? document.getElementById("contact") : null);
       if (el) {
-        scrollToY(el.getBoundingClientRect().top + window.scrollY);
+        /* land below the navbar island, not underneath it */
+        scrollToTarget(el, false, -NAV_CLEARANCE);
       } else if (attempts < 10) {
         attempts++;
         setTimeout(tryScroll, 40);

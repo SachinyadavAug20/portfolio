@@ -7,7 +7,7 @@ import RootLayout from "./layouts/RootLayout";
 import HomePage from "./pages/HomePage";
 import NotFound from "./pages/NotFound";
 import { RenderedLocationContext, canViewTransition } from "./lib/routeTransition";
-import { initSmoothScroll, scrollToY, refreshSmoothScroll } from "./lib/smoothScroll";
+import { initSmoothScroll, scrollToY, scrollToTarget, refreshSmoothScroll, NAV_CLEARANCE } from "./lib/smoothScroll";
 import { isReducedMotion } from "./hooks/useReducedMotion";
 
 const BlogList = lazy(() => import("./pages/BlogList"));
@@ -56,7 +56,8 @@ const App = () => {
       const el = resolveTargetEl(id);
       if (el) {
         requestAnimationFrame(() => {
-          scrollToY(el.getBoundingClientRect().top + window.scrollY);
+          /* clears the navbar island instead of tucking the section under it */
+          scrollToTarget(el, false, -NAV_CLEARANCE);
         });
       }
     };
@@ -98,7 +99,7 @@ const App = () => {
       const id = decodeURIComponent(raw.replace(/^\/+|\/+$/g, ""));
       requestAnimationFrame(() => {
         const el = id ? resolveTargetEl(id) : null;
-        if (el) scrollToY(el.getBoundingClientRect().top + window.scrollY);
+        if (el) scrollToTarget(el, false, -NAV_CLEARANCE);
         else scrollToY(0, true);
       });
     };
