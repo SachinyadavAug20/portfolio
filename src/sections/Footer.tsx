@@ -70,7 +70,7 @@ const Footer = () => {
                 tap(6);
                 scrollToY(0);
               }}
-              className="font-semibold text-base sm:text-lg tracking-tight text-zinc-900 dark:text-zinc-100 hover:text-sky-500 dark:hover:text-sky-400 transition-colors w-fit"
+              className="font-semibold text-base sm:text-lg tracking-tight text-zinc-900 dark:text-zinc-100 hover:text-blue-500 dark:hover:text-blue-400 transition-colors w-fit"
             >
               Sachin Yadav
             </Link>

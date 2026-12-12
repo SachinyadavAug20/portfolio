@@ -54,7 +54,7 @@ interface GraphNodeData {
   path?: string;
   /* last commit that touched this note (build-time, see generate-graph) */
   updated?: string;
-  /* true when updated within FRESH_DAYS of the build — amber ring */
+  /* true when updated within FRESH_DAYS of the build — blue ring */
   fresh?: boolean;
   /* set by the deterministic radial layout before the engine sees the
      graph; ox/oy preserve the original spot for "Reset layout" */
@@ -123,7 +123,7 @@ const PALETTE = [
   "#38bdf8", // Programing
   "#a78bfa", // Tools
   "#34d399", // Daily Diary
-  "#fbbf24", // MIT lectures
+  "#4d83f0", // MIT lectures
   "#f472b6", // lectures
   "#60a5fa",
   "#fb923c",
@@ -880,16 +880,16 @@ const GraphPage = () => {
         ctx.arc(x, y, r, 0, Math.PI * 2);
         ctx.fillStyle = tc.node;
         ctx.fill();
-        /* recently-updated notes glow amber — filled dot, ring, halo
+        /* recently-updated notes glow blue — filled dot, ring, halo
            (inside the blue selection ring) */
         if (n.fresh) {
           ctx.beginPath();
           ctx.arc(x, y, r, 0, Math.PI * 2);
-          ctx.fillStyle = "#f59e0b";
+          ctx.fillStyle = "#1e66f5";
           ctx.fill();
           ctx.beginPath();
           ctx.arc(x, y, r + 2, 0, Math.PI * 2);
-          ctx.strokeStyle = "#f59e0b";
+          ctx.strokeStyle = "#1e66f5";
           ctx.lineWidth = 1.5 / globalScale;
           ctx.stroke();
           ctx.beginPath();
@@ -1003,7 +1003,7 @@ const GraphPage = () => {
                 {data.counts.fresh > 0 && (
                   <span className="ml-3 inline-flex items-center gap-1.5 text-white-50/70">
                     <span
-                      className="inline-block size-2.5 rounded-full border-[1.5px] border-amber-500"
+                      className="inline-block size-2.5 rounded-full border-[1.5px] border-blue-500"
                       aria-hidden="true"
                     />
                     {data.counts.fresh} updated recently
@@ -1226,7 +1226,7 @@ const GraphPage = () => {
                         <span
                           className={`inline-block size-2 rounded-full border-[1.5px] shrink-0 ${
                             hoverNode.fresh
-                              ? "border-amber-500"
+                              ? "border-blue-500"
                               : "border-white-50/30"
                           }`}
                           aria-hidden="true"
@@ -1327,7 +1327,7 @@ const GraphPage = () => {
                         <span
                           className={`inline-block size-2 rounded-full border-[1.5px] shrink-0 ${
                             selectedNode.fresh
-                              ? "border-amber-500"
+                              ? "border-blue-500"
                               : "border-white-50/30"
                           }`}
                           aria-hidden="true"

@@ -48,12 +48,12 @@ refractor.register(refractorVim);
 /* Obsidian callouts render as a label pill + connector line + content box
    (see .blog-content .callout in index.css). dataMaps strip the plugin's
    inline styles so CSS owns the layout; the per-type color survives as
-   --callout-color. "Laden" is a custom vault type, amber like the notes. */
+   --callout-color. "Laden" is a custom vault type, blue like the notes. */
 const calloutOptions = {
   ...calloutDefaults,
   types: {
     ...calloutDefaults.types,
-    laden: { keyword: "Laden", color: "#f59e0b" },
+    laden: { keyword: "Laden", color: "#1e66f5" },
   },
   dataMaps: {
     block: (d: { hProperties?: { className?: string; style?: string } }) => {

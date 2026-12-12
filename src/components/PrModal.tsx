@@ -251,7 +251,7 @@ export const PrModal = ({ isOpen, onClose, initialFilter = "all" }: PrModalProps
                       : "text-zinc-400 hover:text-zinc-200"
                   }`}
                 >
-                  <GitMerge className="size-3 text-purple-400 shrink-0" />
+                  <GitMerge className="size-3 text-blue-400 shrink-0" />
                   <span>Merged</span>
                 </button>
               </div>
@@ -324,7 +324,7 @@ export const PrModal = ({ isOpen, onClose, initialFilter = "all" }: PrModalProps
                           className={`size-7 sm:size-8 rounded-lg flex items-center justify-center shrink-0 mt-0.5 border ${
                             isOpenState
                               ? "bg-emerald-500/10 border-emerald-500/20 text-emerald-400"
-                              : "bg-purple-500/10 border-purple-500/20 text-purple-400"
+                              : "bg-blue-500/10 border-blue-500/20 text-blue-400"
                           }`}
                           title={isOpenState ? "Open Pull Request" : "Merged Pull Request"}
                         >

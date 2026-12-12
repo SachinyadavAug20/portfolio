@@ -28,7 +28,7 @@ interface CalScheduleCanvasProps {
 }
 
 export const CalScheduleCanvas = ({
-  accentColor = "#22d3ee",
+  accentColor = "#1e66f5",
   pulseTrigger = 0,
   className = "",
 }: CalScheduleCanvasProps) => {
@@ -104,7 +104,7 @@ export const CalScheduleCanvas = ({
     (width: number, height: number) => {
       const count = Math.min(Math.floor((width * height) / 18000), 45);
       const colors = isDark
-        ? ["#22d3ee", "#38bdf8", "#a855f7", "#34d399", "#818cf8"]
+        ? ["#1e66f5", "#1653c9", "#4d83f0", "#1653c9", "#93b4f8"]
         : ["#6366f1", "#0284c7", "#7c3aed", "#059669"];
 
       const pts: Particle[] = [];
@@ -273,7 +273,7 @@ export const CalScheduleCanvas = ({
             ctx.beginPath();
             ctx.moveTo(p.x, p.y);
             ctx.lineTo(p2.x, p2.y);
-            ctx.strokeStyle = isDark ? "#38bdf8" : "#94a3b8";
+            ctx.strokeStyle = isDark ? "#4d83f0" : "#94a3b8";
             ctx.globalAlpha = alpha;
             ctx.lineWidth = 0.6;
             ctx.stroke();

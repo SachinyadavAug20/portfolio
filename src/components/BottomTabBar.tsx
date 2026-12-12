@@ -3,7 +3,7 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "motion/react";
 import { Home, LayoutGrid, Briefcase, Calendar, BookOpen, Plus } from "lucide-react";
 import { tap } from "../lib/haptics";
-import { scrollToY } from "../lib/smoothScroll";
+import { scrollToTarget, NAV_CLEARANCE } from "../lib/smoothScroll";
 
 const MotionLink = motion.create(Link);
 
@@ -183,7 +183,8 @@ const BottomTabBar = () => {
         ? (document.getElementById("schedule") || document.getElementById("contact"))
         : document.getElementById(targetId);
       if (el) {
-        scrollToY(el.getBoundingClientRect().top + window.scrollY);
+        /* clear the navbar island on the way in */
+        scrollToTarget(el, false, -NAV_CLEARANCE);
       }
     };
 
@@ -280,7 +281,7 @@ const BottomTabBar = () => {
               aria-current={activeSection === "home" ? "page" : undefined}
               whileTap={{ scale: 0.9 }}
               transition={{ type: "spring", stiffness: 600, damping: 25 }}
-              className="relative size-10 rounded-full flex items-center justify-center transition-colors hover:text-cyan-400 dark:hover:text-cyan-300"
+              className="relative size-10 rounded-full flex items-center justify-center transition-colors hover:text-[var(--tab-accent)]"
             >
               <Home
                 className="size-5 stroke-2 transition-colors duration-200 stroke-zinc-400 dark:stroke-zinc-500"
@@ -296,7 +297,7 @@ const BottomTabBar = () => {
               aria-current={activeSection === "work" ? "page" : undefined}
               whileTap={{ scale: 0.9 }}
               transition={{ type: "spring", stiffness: 600, damping: 25 }}
-              className="relative size-10 rounded-full flex items-center justify-center transition-colors hover:text-cyan-400 dark:hover:text-cyan-300"
+              className="relative size-10 rounded-full flex items-center justify-center transition-colors hover:text-[var(--tab-accent)]"
             >
               <LayoutGrid
                 className="size-5 stroke-2 transition-colors duration-200 stroke-zinc-400 dark:stroke-zinc-500"
@@ -316,8 +317,8 @@ const BottomTabBar = () => {
               transition={{ type: "spring", stiffness: 500, damping: 24 }}
               className={`size-12 rounded-full flex items-center justify-center border transition-all cursor-pointer ${
                 isSocialOpen
-                  ? "bg-gradient-to-b from-cyan-500 to-cyan-600 text-white border-cyan-400 shadow-[0_8px_24px_rgba(34,211,238,0.45)]"
-                  : "bg-gradient-to-b from-zinc-100 to-zinc-200 dark:from-[#1b253b] dark:to-[#0f172a] text-zinc-900 dark:text-slate-100 border-zinc-300 dark:border-slate-600/90 shadow-[0_8px_22px_rgba(0,0,0,0.2)] dark:shadow-[0_8px_22px_rgba(0,0,0,0.6)] hover:border-cyan-500/50"
+                  ? "bg-blue-500 text-blue-950 border-blue-400 shadow-[0_8px_24px_rgba(0,0,0,0.25)]"
+                  : "bg-gradient-to-b from-zinc-100 to-zinc-200 dark:from-[#1b253b] dark:to-[#0f172a] text-zinc-900 dark:text-slate-100 border-zinc-300 dark:border-slate-600/90 shadow-[0_8px_22px_rgba(0,0,0,0.2)] dark:shadow-[0_8px_22px_rgba(0,0,0,0.6)] hover:border-blue-500/50"
               }`}
             >
               <motion.div
@@ -344,14 +345,14 @@ const BottomTabBar = () => {
               transition={{ type: "spring", stiffness: 600, damping: 25 }}
               className={`relative size-10 rounded-full flex items-center justify-center transition-all ${
                 activeSection === "schedule"
-                  ? "bg-cyan-500/20 text-cyan-400 border border-cyan-400 shadow-[0_0_16px_rgba(34,211,238,0.45)]"
-                  : "bg-cyan-500/10 dark:bg-cyan-500/15 text-cyan-500 dark:text-cyan-400 border border-cyan-500/35 hover:border-cyan-400 shadow-[0_0_12px_rgba(34,211,238,0.25)]"
+                  ? "bg-blue-500/20 text-blue-600 dark:text-blue-400 border border-blue-400"
+                  : "bg-blue-500/10 dark:bg-blue-500/15 text-blue-600 dark:text-blue-400 border border-blue-500/35 hover:border-blue-400"
               }`}
             >
               {/* Outer live breathing ping ring */}
-              <span className="absolute inset-0 rounded-full bg-cyan-400/25 animate-ping pointer-events-none" />
+              <span className="absolute inset-0 rounded-full bg-blue-400/25 animate-ping pointer-events-none" />
               {/* Live status beacon dot */}
-              <span className="absolute top-0 right-0 size-2.5 rounded-full bg-cyan-400 shadow-[0_0_8px_rgba(34,211,238,0.9)] animate-pulse" />
+              <span className="absolute top-0 right-0 size-2.5 rounded-full bg-blue-500 animate-pulse" />
               <Calendar className="size-4.5" strokeWidth={2} />
             </MotionLink>
 
@@ -366,7 +367,7 @@ const BottomTabBar = () => {
               transition={{ type: "spring", stiffness: 600, damping: 25 }}
               className={`relative size-10 rounded-full flex items-center justify-center transition-colors ${
                 activeSection === "experience"
-                  ? "text-cyan-500 dark:text-cyan-400 bg-cyan-500/10 border border-cyan-500/25 shadow-[0_0_12px_rgba(34,211,238,0.2)]"
+                  ? "text-blue-600 dark:text-blue-400 bg-blue-500/10 border border-blue-500/25"
                   : "text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100"
               }`}
             >
@@ -387,7 +388,7 @@ const BottomTabBar = () => {
               transition={{ type: "spring", stiffness: 600, damping: 25 }}
               className={`relative size-10 rounded-full flex items-center justify-center transition-colors ${
                 activeSection === "blog"
-                  ? "text-cyan-500 dark:text-cyan-400 bg-cyan-500/10 border border-cyan-500/25 shadow-[0_0_12px_rgba(34,211,238,0.2)]"
+                  ? "text-blue-600 dark:text-blue-400 bg-blue-500/10 border border-blue-500/25"
                   : "text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100"
               }`}
             >

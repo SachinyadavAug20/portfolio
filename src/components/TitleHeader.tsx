@@ -3,7 +3,7 @@ import { gsap } from "../lib/gsapSetup";
 import { loadGsapExtras, type GsapExtras } from "../lib/gsapExtras";
 import { useReducedMotion } from "../hooks/useReducedMotion";
 
-const TitleHeader = ({ title }: { title: string; sub?: string }) => {
+const TitleHeader = ({ title, sub }: { title: string; sub?: string }) => {
   const ref = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
 
@@ -45,21 +45,22 @@ const TitleHeader = ({ title }: { title: string; sub?: string }) => {
 
   return (
     <div ref={ref} className="flex flex-col items-center">
-      <div className="flex items-center justify-center gap-2">
+      <div className="flex items-center justify-center gap-2.5">
         <svg
           width="16"
           height="16"
           viewBox="0 0 24 24"
           fill="none"
-          stroke="currentColor"
-          strokeWidth="1.25"
+          stroke="var(--nav-accent)"
+          strokeWidth="2"
           strokeLinecap="round"
           strokeLinejoin="round"
-          className="size-4 shrink-0 opacity-30"
+          className="size-4 shrink-0 transition-transform duration-300 hover:rotate-45 hover:scale-125 cursor-pointer"
+          aria-hidden="true"
         >
-          <path d="M3 3h7v7" />
+          <path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M4.93 19.07L19.07 4.93" />
         </svg>
-        <div className="th-title font-semibold md:text-4xl text-2xl sm:text-3xl text-center text-grad text-grad-hero">
+        <div className="th-title font-semibold md:text-4xl text-2xl sm:text-3xl text-center text-foreground">
           {title}
         </div>
         <svg
@@ -67,15 +68,17 @@ const TitleHeader = ({ title }: { title: string; sub?: string }) => {
           height="16"
           viewBox="0 0 24 24"
           fill="none"
-          stroke="currentColor"
-          strokeWidth="1.25"
+          stroke="var(--nav-accent)"
+          strokeWidth="2"
           strokeLinecap="round"
           strokeLinejoin="round"
-          className="size-4 shrink-0 opacity-30"
+          className="size-4 shrink-0 transition-transform duration-300 hover:rotate-45 hover:scale-125 cursor-pointer"
+          aria-hidden="true"
         >
-          <path d="M21 3h-7v7" />
+          <path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M4.93 19.07L19.07 4.93" />
         </svg>
       </div>
+      {sub && <p className="mt-1.5 text-xs text-zinc-400 text-center">{sub}</p>}
     </div>
   );
 };

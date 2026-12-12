@@ -98,10 +98,10 @@ export const HeatmapSkeleton = ({
                       animationDuration: "1.8s",
                       backgroundColor: isLit
                         ? tier === 3
-                          ? "rgba(59, 130, 246, 0.40)"
+                          ? "rgba(30, 102, 245, 0.45)"
                           : tier === 2
-                          ? "rgba(59, 130, 246, 0.24)"
-                          : "rgba(59, 130, 246, 0.14)"
+                          ? "rgba(30, 102, 245, 0.28)"
+                          : "rgba(30, 102, 245, 0.16)"
                         : "var(--gh-0)",
                     }}
                   />
@@ -396,8 +396,8 @@ export const HeatmapLegend = ({ href }: { href?: string }) => (
         className="size-2.5 rounded-[2px]"
         style={{
           backgroundColor: `var(--gh-${l})`,
-          border: l === 0 ? "1px solid rgba(255, 255, 255, 0.08)" : "1px solid rgba(59, 130, 246, 0.5)",
-          boxShadow: l > 0 ? "0 0 3px rgba(59, 130, 246, 0.3)" : "none",
+          border: `1px solid color-mix(in srgb, var(--gh-4) 55%, transparent)`,
+          boxShadow: "none",
         }}
       />
     ))}

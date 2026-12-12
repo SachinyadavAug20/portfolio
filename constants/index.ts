@@ -79,7 +79,7 @@ export const calMeetings: CalMeeting[] = [
     duration: "30m",
     url: "https://cal.com/sachin-yadav-hcvn1b/project-discovery",
     calLink: "sachin-yadav-hcvn1b/project-discovery",
-    color: "#22d3ee",
+    color: "#74c7ec",
   },
   {
     id: "opportunity-chat",
@@ -88,7 +88,7 @@ export const calMeetings: CalMeeting[] = [
     duration: "20m",
     url: "https://cal.com/sachin-yadav-hcvn1b/opportunity-chat",
     calLink: "sachin-yadav-hcvn1b/opportunity-chat",
-    color: "#38bdf8",
+    color: "#89b4fa",
   },
   {
     id: "collab-sync",
@@ -97,7 +97,7 @@ export const calMeetings: CalMeeting[] = [
     duration: "30m",
     url: "https://cal.com/sachin-yadav-hcvn1b/collab-sync",
     calLink: "sachin-yadav-hcvn1b/collab-sync",
-    color: "#a855f7",
+    color: "#b4befe",
   },
   {
     id: "quick-chat",
@@ -106,7 +106,7 @@ export const calMeetings: CalMeeting[] = [
     duration: "15m",
     url: "https://cal.com/sachin-yadav-hcvn1b/quick-chat",
     calLink: "sachin-yadav-hcvn1b/quick-chat",
-    color: "#34d399",
+    color: "#94e2d5",
   },
 ];
 
@@ -132,6 +132,21 @@ export const navLinks = [
     link: "/blog",
   },
 ];
+
+/* official brand hues so the marquee logos read as real logos, not grey marks;
+   names without an entry (Next.js, Unity, Raylib) keep the neutral text colour */
+export const TECH_BRAND_COLORS: Record<string, string> = {
+  React: "#149eca",
+  Tailwind: "#0891b2",
+  MongoDB: "#47a248",
+  Neovim: "#57a143",
+  Zod: "#3e67b1",
+  "Node.js": "#5fa04e",
+  Git: "#f05032",
+  "C++": "#00599c",
+  "Arch Linux": "#1793d1",
+  "Spring Boot": "#6db33f",
+};
 
 export const logoIconsList = [
   { 

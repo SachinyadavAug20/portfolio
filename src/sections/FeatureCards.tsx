@@ -67,10 +67,10 @@ const FeatureCards = () => {
             onPointerMove={trackLiquid}
             className="liquid-card feature-card group card-border rounded-2xl p-4 sm:p-5 flex flex-col gap-2 sm:gap-2.5 active:scale-[0.98] transition-transform touch-manipulation"
           >
-            <div className="fc-icon relative size-11 flex items-center justify-center rounded-full bg-[rgb(var(--liq)/0.1)] border border-[rgb(var(--liq)/0.22)] transition-shadow duration-300 group-hover:shadow-[0_0_28px_-6px_rgb(var(--liq)/0.55)]">
+            <div className="fc-icon relative size-11 flex items-center justify-center rounded-full bg-[rgb(var(--liq)/0.1)] border border-[rgb(var(--liq)/0.22)] transition-shadow duration-300 group-hover:shadow-[0_8px_20px_-12px_rgba(0,0,0,0.35)]">
               <img src={imgPath} alt={title} className="size-5" loading="lazy" decoding="async" />
             </div>
-            <h3 className="relative text-grad text-grad-hero text-lg sm:text-xl font-semibold mt-1">{title}</h3>
+            <h3 className="relative text-lg sm:text-xl font-semibold mt-1 text-foreground">{title}</h3>
             <p className="relative text-white-50 text-xs sm:text-sm leading-relaxed">{desc}</p>
           </div>
         ))}

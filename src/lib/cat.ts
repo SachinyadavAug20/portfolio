@@ -323,11 +323,11 @@ export const spawnMouse = (from: { x: number; y: number }): HTMLElement => {
 
 const BUTTERFLY_SVG = `<svg width="20" height="16" viewBox="0 0 10 8" shape-rendering="crispEdges" aria-hidden="true">
   <rect x="3" y="0" width="1" height="1" fill="#1e293b"/><rect x="6" y="0" width="1" height="1" fill="#1e293b"/>
-  <rect x="0" y="1" width="3" height="2" fill="#38bdf8"/><rect x="7" y="1" width="3" height="2" fill="#38bdf8"/>
+  <rect x="0" y="1" width="3" height="2" fill="#1e66f5"/><rect x="7" y="1" width="3" height="2" fill="#1e66f5"/>
   <rect x="1" y="3" width="2" height="1" fill="#7dd3fc"/><rect x="7" y="3" width="2" height="1" fill="#7dd3fc"/>
   <rect x="1" y="4" width="2" height="2" fill="#0284c7"/><rect x="7" y="4" width="2" height="2" fill="#0284c7"/>
-  <rect x="0" y="4" width="1" height="1" fill="#38bdf8"/><rect x="9" y="4" width="1" height="1" fill="#38bdf8"/>
-  <rect x="4" y="1" width="2" height="6" fill="#1e293b"/><rect x="4" y="1" width="1" height="1" fill="#38bdf8"/>
+  <rect x="0" y="4" width="1" height="1" fill="#1e66f5"/><rect x="9" y="4" width="1" height="1" fill="#1e66f5"/>
+  <rect x="4" y="1" width="2" height="6" fill="#1e293b"/><rect x="4" y="1" width="1" height="1" fill="#1e66f5"/>
 </svg>`;
 
 /** pixel butterfly for the chase act — sky-blue to match the theme; the

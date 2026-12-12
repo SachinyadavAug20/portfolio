@@ -9,15 +9,8 @@ interface ProjectCardProps {
   isTop?: boolean;
 }
 
-// Subtle accent hues for interactive canvas glow
-const THEMES: Record<string, { primary: string; rgb: string }> = {
-  "ccltce-platform": { primary: "#10b981", rgb: "16, 185, 129" },
-  "samtagon-site": { primary: "#f59e0b", rgb: "245, 158, 11" },
-  "cli-ai-agent": { primary: "#8b5cf6", rgb: "139, 92, 246" },
-  "horizon-banking": { primary: "#0ea5e9", rgb: "14, 165, 233" },
-  "basecase-qa": { primary: "#10b981", rgb: "16, 185, 129" },
-  "termdeck-cli": { primary: "#22c55e", rgb: "34, 197, 94" },
-};
+// Single warm accent for the interactive canvas glow
+const ACCENT = { primary: "#1e66f5", rgb: "30, 102, 245" };
 
 export const ProjectCard = ({ project, isTop = false }: ProjectCardProps) => {
   const [activeImageIndex, setActiveImageIndex] = useState(0);
@@ -25,10 +18,7 @@ export const ProjectCard = ({ project, isTop = false }: ProjectCardProps) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const reduced = useReducedMotion();
 
-  const theme = THEMES[project.id] ?? {
-    primary: "#3b82f6",
-    rgb: "59, 130, 246",
-  };
+  const theme = ACCENT;
 
   const images =
     project.images && project.images.length > 0

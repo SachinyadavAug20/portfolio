@@ -69,9 +69,9 @@ const CORE_PLATFORMS: LinkItem[] = [
     internal: true,
     icon: PenLine,
     badge: "Obsidian",
-    accentBorderHover: "hover:border-purple-500/70",
-    accentBgIcon: "bg-purple-500/15",
-    accentTextIcon: "text-purple-400",
+    accentBorderHover: "hover:border-blue-500/70",
+    accentBgIcon: "bg-blue-500/15",
+    accentTextIcon: "text-blue-400",
   },
   {
     id: "cal",
@@ -81,9 +81,9 @@ const CORE_PLATFORMS: LinkItem[] = [
     internal: true,
     icon: Calendar,
     badge: "Cal.com",
-    accentBorderHover: "hover:border-cyan-500/70",
-    accentBgIcon: "bg-cyan-500/15",
-    accentTextIcon: "text-cyan-400",
+    accentBorderHover: "hover:border-blue-500/70",
+    accentBgIcon: "bg-blue-500/15",
+    accentTextIcon: "text-blue-400",
   },
 ];
 
@@ -94,7 +94,7 @@ const CODING_PROFILES: LinkItem[] = [
     sub: "b2mIkNz0h5",
     href: "https://leetcode.com/u/b2mIkNz0h5/",
     img: { dark: "/images/leetcode.png", light: "/images/leetcode-light.png" },
-    accentBorderHover: "hover:border-amber-500/70",
+    accentBorderHover: "hover:border-blue-500/70",
   },
   {
     id: "codeforces",
@@ -130,9 +130,9 @@ const CERTIFICATIONS: LinkItem[] = [
     href: "https://www.credly.com/users/sachinyadavapr20",
     icon: BadgeCheck,
     badge: "Verified",
-    accentBorderHover: "hover:border-amber-400 dark:hover:border-amber-500",
-    accentBgIcon: "bg-amber-500/15",
-    accentTextIcon: "text-amber-500",
+    accentBorderHover: "hover:border-blue-400 dark:hover:border-blue-500",
+    accentBgIcon: "bg-blue-500/15",
+    accentTextIcon: "text-blue-500",
   },
 ];
 
@@ -159,7 +159,7 @@ const SOCIAL_PROFILES: LinkItem[] = [
     sub: "@samtagon · Chat, projects & community",
     href: "https://discord.com/users/1388334913601671219",
     icon: MessageCircle,
-    accentBorderHover: "hover:border-indigo-400",
+    accentBorderHover: "hover:border-blue-400",
   },
   {
     id: "figma",
@@ -167,7 +167,7 @@ const SOCIAL_PROFILES: LinkItem[] = [
     sub: "@sachinyadavaug · UI/UX designs & prototypes",
     href: "https://www.figma.com/@sachinyadavaug",
     icon: PenTool,
-    accentBorderHover: "hover:border-purple-400",
+    accentBorderHover: "hover:border-blue-400",
   },
 ];
 
@@ -194,7 +194,7 @@ const CODE_REPOS: LinkItem[] = [
     sub: "SachinyadavAug20 · FOSS git hosting & mirrors",
     href: "https://codeberg.org/SachinyadavAug20",
     icon: Boxes,
-    accentBorderHover: "hover:border-sky-400",
+    accentBorderHover: "hover:border-blue-400",
   },
   {
     id: "itch",
@@ -417,7 +417,7 @@ const Links = () => {
         jsonLd={buildLinksSchema()}
       />
 
-      <main className="relative min-h-[100svh] bg-background text-foreground flex flex-col items-center px-4 sm:px-6 py-10 sm:py-14 selection:bg-cyan-500/20">
+      <main className="relative min-h-[100svh] bg-background text-foreground flex flex-col items-center px-4 sm:px-6 py-10 sm:py-14 selection:bg-blue-500/20">
         {/* Subtle Ambient Particle Constellation Canvas (Zero blur) */}
         <InteractiveLinksCanvas />
 
@@ -478,7 +478,7 @@ const Links = () => {
                 Sachin Yadav
               </h1>
               <span title="Verified Profile" className="inline-flex items-center">
-                <BadgeCheck className="size-5 text-sky-400" />
+                <BadgeCheck className="size-5 text-blue-400" />
               </span>
             </div>
 
@@ -580,10 +580,10 @@ const Links = () => {
               rel="noreferrer"
               data-linkrow
               onClick={() => tap(10)}
-              className="group relative flex items-center gap-3.5 p-4 rounded-2xl border border-sky-500/35 bg-white dark:bg-zinc-950 hover:border-sky-400 hover:bg-zinc-50 dark:hover:bg-zinc-900 transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.985] shadow-sm hover:shadow cursor-pointer"
+              className="group relative flex items-center gap-3.5 p-4 rounded-2xl border border-blue-500/35 bg-white dark:bg-zinc-950 hover:border-blue-400 hover:bg-zinc-50 dark:hover:bg-zinc-900 transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.985] shadow-sm hover:shadow cursor-pointer"
             >
-              <span className="size-10 shrink-0 rounded-xl border border-sky-500/30 bg-sky-500/15 flex items-center justify-center transition-transform duration-200 group-hover:scale-105">
-                <FileText className="size-5 text-sky-600 dark:text-sky-400" aria-hidden="true" />
+              <span className="size-10 shrink-0 rounded-xl border border-blue-500/30 bg-blue-500/15 flex items-center justify-center transition-transform duration-200 group-hover:scale-105">
+                <FileText className="size-5 text-blue-600 dark:text-blue-400" aria-hidden="true" />
               </span>
               <span className="min-w-0 flex-1">
                 <span className="block font-semibold text-zinc-900 dark:text-zinc-100 text-sm sm:text-base tracking-tight">
@@ -594,7 +594,7 @@ const Links = () => {
                 </span>
               </span>
               <ArrowUpRight
-                className="size-4 shrink-0 text-sky-600/70 dark:text-sky-400/70 transition-all duration-200 group-hover:text-sky-500 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                className="size-4 shrink-0 text-blue-600/70 dark:text-blue-400/70 transition-all duration-200 group-hover:text-blue-500 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                 aria-hidden="true"
               />
             </a>

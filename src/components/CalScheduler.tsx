@@ -121,7 +121,7 @@ export const CalScheduler = ({
                 onClick={() => selectMeeting(meeting.slug)}
                 className={`inline-flex items-center gap-2 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl text-xs font-medium transition-all duration-200 shrink-0 cursor-pointer active:scale-95 touch-manipulation ${
                   isSelected
-                    ? "bg-white text-zinc-950 dark:bg-zinc-900 dark:text-zinc-100 shadow-sm ring-1 ring-cyan-500/50"
+                    ? "bg-white text-zinc-950 dark:bg-zinc-900 dark:text-zinc-100 shadow-sm ring-1 ring-blue-500/50"
                     : "text-white-50/70 hover:text-foreground hover:bg-black-50/40"
                 }`}
               >

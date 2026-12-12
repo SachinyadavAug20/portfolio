@@ -145,7 +145,7 @@ const BlogSidebar = () => {
           to="/"
           onClick={() => tap(6)}
           title="Sachin Yadav (Return to Portfolio)"
-          className="size-8 rounded-full overflow-hidden ring-1 ring-zinc-200/90 dark:ring-zinc-800/90 hover:ring-sky-500 transition-all flex items-center justify-center group active:scale-95 mb-1"
+          className="size-8 rounded-full overflow-hidden ring-1 ring-zinc-200/90 dark:ring-zinc-800/90 hover:ring-blue-500 transition-all flex items-center justify-center group active:scale-95 mb-1"
         >
           <img
             src="https://github.com/SachinyadavAug20.png"
@@ -198,7 +198,7 @@ const BlogSidebar = () => {
           title={`All Notes (${posts.length || 391})`}
           className={`size-8 rounded-lg flex items-center justify-center transition-colors active:scale-95 ${
             location.pathname === "/blog" && !activeTag
-              ? "bg-sky-500/15 text-sky-600 dark:text-sky-400 font-medium"
+              ? "bg-blue-500/15 text-blue-600 dark:text-blue-400 font-medium"
               : "text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-zinc-800/60"
           }`}
         >
@@ -212,7 +212,7 @@ const BlogSidebar = () => {
           title="Knowledge Graph"
           className={`size-8 rounded-lg flex items-center justify-center transition-colors active:scale-95 ${
             location.pathname === "/graph"
-              ? "bg-sky-500/15 text-sky-600 dark:text-sky-400 font-medium"
+              ? "bg-blue-500/15 text-blue-600 dark:text-blue-400 font-medium"
               : "text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-zinc-800/60"
           }`}
         >
@@ -226,7 +226,7 @@ const BlogSidebar = () => {
           title="Social & Links"
           className={`size-8 rounded-lg flex items-center justify-center transition-colors active:scale-95 ${
             location.pathname === "/links"
-              ? "bg-sky-500/15 text-sky-600 dark:text-sky-400 font-medium"
+              ? "bg-blue-500/15 text-blue-600 dark:text-blue-400 font-medium"
               : "text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-zinc-800/60"
           }`}
         >
@@ -245,7 +245,7 @@ const BlogSidebar = () => {
           title="Browse categories"
           className={`size-8 rounded-lg flex items-center justify-center transition-colors active:scale-95 ${
             activeTag
-              ? "bg-sky-500/15 text-sky-600 dark:text-sky-400 font-medium"
+              ? "bg-blue-500/15 text-blue-600 dark:text-blue-400 font-medium"
               : "text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-zinc-800/60"
           }`}
         >
@@ -279,7 +279,7 @@ const BlogSidebar = () => {
             tap(6);
             if (isDrawer) setMobileOpen(false);
           }}
-          className="group flex items-center gap-2.5 text-zinc-900 dark:text-zinc-100 hover:text-sky-500 dark:hover:text-sky-400 transition-colors min-w-0"
+          className="group flex items-center gap-2.5 text-zinc-900 dark:text-zinc-100 hover:text-blue-500 dark:hover:text-blue-400 transition-colors min-w-0"
         >
           <img
             src="https://github.com/SachinyadavAug20.png"
@@ -290,7 +290,7 @@ const BlogSidebar = () => {
               (e.currentTarget as HTMLElement).style.display = "none";
             }}
           />
-          <span className="font-semibold text-sm leading-none truncate group-hover:text-sky-500 dark:group-hover:text-sky-400 transition-colors">
+          <span className="font-semibold text-sm leading-none truncate group-hover:text-blue-500 dark:group-hover:text-blue-400 transition-colors">
             Sachin Yadav
           </span>
         </Link>
@@ -351,7 +351,7 @@ const BlogSidebar = () => {
                 }}
                 className={`flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs transition-colors ${
                   location.pathname === "/blog" && !activeTag
-                    ? "bg-sky-500/10 text-sky-600 dark:text-sky-300 font-medium border-l-2 border-sky-500 pl-2"
+                    ? "bg-blue-500/10 text-blue-600 dark:text-blue-300 font-medium border-l-2 border-blue-500 pl-2"
                     : "text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800/60"
                 }`}
               >
@@ -373,7 +373,7 @@ const BlogSidebar = () => {
                 }}
                 className={`flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs transition-colors ${
                   location.pathname === "/graph"
-                    ? "bg-sky-500/10 text-sky-600 dark:text-sky-300 font-medium border-l-2 border-sky-500 pl-2"
+                    ? "bg-blue-500/10 text-blue-600 dark:text-blue-300 font-medium border-l-2 border-blue-500 pl-2"
                     : "text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800/60"
                 }`}
               >
@@ -392,7 +392,7 @@ const BlogSidebar = () => {
                 }}
                 className={`flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs transition-colors ${
                   location.pathname === "/links"
-                    ? "bg-sky-500/10 text-sky-600 dark:text-sky-300 font-medium border-l-2 border-sky-500 pl-2"
+                    ? "bg-blue-500/10 text-blue-600 dark:text-blue-300 font-medium border-l-2 border-blue-500 pl-2"
                     : "text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800/60"
                 }`}
               >
@@ -424,14 +424,14 @@ const BlogSidebar = () => {
                       }}
                       className={`group flex items-start gap-2 px-2.5 py-1.5 rounded-lg text-xs transition-colors ${
                         isActive
-                          ? "bg-sky-500/10 text-sky-600 dark:text-sky-300 font-medium border-l-2 border-sky-500 pl-2"
+                          ? "bg-blue-500/10 text-blue-600 dark:text-blue-300 font-medium border-l-2 border-blue-500 pl-2"
                           : "text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800/60"
                       }`}
                     >
                       <FileText
                         className={`size-3.5 shrink-0 mt-0.5 ${
                           isActive
-                            ? "text-sky-500"
+                            ? "text-blue-500"
                             : "text-zinc-400 dark:text-zinc-500 group-hover:text-zinc-700 dark:group-hover:text-zinc-300"
                         }`}
                       />
@@ -493,13 +493,13 @@ const BlogSidebar = () => {
             tap(8);
             setMobileOpen(true);
           }}
-          className="flex items-center gap-2 text-zinc-800 dark:text-zinc-200 hover:text-sky-500 dark:hover:text-sky-400 transition-colors py-1.5 px-2 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-100/50 dark:bg-zinc-800/50 active:scale-95"
+          className="flex items-center gap-2 text-zinc-800 dark:text-zinc-200 hover:text-blue-500 dark:hover:text-blue-400 transition-colors py-1.5 px-2 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-100/50 dark:bg-zinc-800/50 active:scale-95"
           aria-label="Open documentation sidebar"
         >
-          <PanelLeftOpen className="size-4 text-sky-500" />
+          <PanelLeftOpen className="size-4 text-blue-500" />
           <span className="text-xs font-semibold tracking-tight">Docs &amp; Notes</span>
           {activeTag && (
-            <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-sky-500/20 text-sky-600 dark:text-sky-400">
+            <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-blue-500/20 text-blue-600 dark:text-blue-400">
               {activeTag}
             </span>
           )}

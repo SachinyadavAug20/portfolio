@@ -262,7 +262,7 @@ const BlogList = () => {
         path: "Programing/Concepts/LLD",
         icon: Layers,
         count: 37,
-        iconColor: "text-purple-400",
+        iconColor: "text-blue-400",
       },
       {
         id: "backend",
@@ -278,7 +278,7 @@ const BlogList = () => {
         path: "Programing/webdev",
         icon: Globe,
         count: 89,
-        iconColor: "text-amber-400",
+        iconColor: "text-blue-400",
       },
     ],
     [],
@@ -396,7 +396,7 @@ const BlogList = () => {
               className="chip inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs rounded-full bg-black-200 text-blue-50 border border-black-50 hover:bg-blue-500/15 hover:text-foreground transition-colors active:scale-95"
               {...PRESS}
             >
-              <Network className="size-3.5 text-sky-400" />
+              <Network className="size-3.5 text-blue-400" />
               <span>Knowledge Graph</span>
             </MotionLink>
 
@@ -619,7 +619,7 @@ const BlogList = () => {
                     <button
                       type="button"
                       onClick={() => setShowAllTags((v) => !v)}
-                      className="px-2 py-1.5 text-xs text-sky-500 hover:text-sky-400 transition-colors"
+                      className="px-2 py-1.5 text-xs text-blue-500 hover:text-blue-400 transition-colors"
                     >
                       {showAllTags ? "Show less" : `+${tagCounts.length - 9} more`}
                     </button>
@@ -641,7 +641,7 @@ const BlogList = () => {
                       setQInput("");
                       setSearch("");
                     }}
-                    className="ml-auto text-xs font-medium text-sky-500 hover:text-sky-400 hover:underline"
+                    className="ml-auto text-xs font-medium text-blue-500 hover:text-blue-400 hover:underline"
                   >
                     Clear search
                   </button>
@@ -664,7 +664,7 @@ const BlogList = () => {
                         className="blog-tile group flex w-full items-center gap-3 bg-black-100/50 px-4 py-3 text-left transition-colors hover:bg-black-200"
                       >
                         <Icon className={`size-4 shrink-0 ${track.iconColor}`} />
-                        <span className="min-w-0 flex-1 truncate text-sm text-foreground transition-colors group-hover:text-sky-400">
+                        <span className="min-w-0 flex-1 truncate text-sm text-foreground transition-colors group-hover:text-blue-400">
                           {track.title}
                         </span>
                         <span className="shrink-0 text-[11px] tabular-nums text-white-50/80">

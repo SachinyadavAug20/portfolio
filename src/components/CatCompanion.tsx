@@ -242,7 +242,7 @@ const CatCompanion = () => {
   const navigate = useNavigate();
   /* shooing sticks across reloads so opting out is actually easy */
   const [enabled, setEnabled] = useState(
-    () => safeGet(localStorage, SHOO_KEY) !== "1",
+    () => false,
   );
   const [phrase, setPhrase] = useState<{ text: string; ms: number } | null>(
     null,

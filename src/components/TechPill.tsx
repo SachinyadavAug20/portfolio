@@ -1,8 +1,9 @@
-import { useState, type ComponentType } from "react";
+import { useState, type ComponentType, type CSSProperties } from "react";
 import { useReducedMotion } from "../hooks/useReducedMotion";
+import { TECH_BRAND_COLORS } from "../../constants";
 
 type TechPillProps = {
-  Icon: ComponentType<{ className?: string }>;
+  Icon: ComponentType<{ className?: string; style?: CSSProperties }>;
   name: string;
   proof: string;
   link: string;
@@ -58,7 +59,10 @@ export const TechPill = ({ Icon, name, proof, link, reversed }: TechPillProps) =
       onBlur={handleLeave}
     >
       <span className="tech-pill-body">
-        <Icon className="tech-pill-icon" />
+        <Icon
+          className="tech-pill-icon"
+          style={TECH_BRAND_COLORS[name] ? { color: TECH_BRAND_COLORS[name] } : undefined}
+        />
         <span className="tech-pill-name">{displayName}</span>
       </span>
       <span className="tech-pill-proof">

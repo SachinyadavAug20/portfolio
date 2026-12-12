@@ -186,8 +186,8 @@ export const InteractiveLinksCanvas = () => {
         sw.alpha *= 0.95;
         if (sw.alpha > 0.01 && sw.radius < sw.maxRadius) {
           ctx.strokeStyle = isDark
-            ? `rgba(56, 189, 248, ${sw.alpha})`
-            : `rgba(14, 165, 233, ${sw.alpha})`;
+            ? `rgba(30, 102, 245, ${sw.alpha})`
+            : `rgba(22, 83, 201, ${sw.alpha})`;
           ctx.lineWidth = 1.2;
           ctx.beginPath();
           ctx.arc(sw.x, sw.y, sw.radius, 0, Math.PI * 2);

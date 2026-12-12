@@ -302,7 +302,7 @@ const GitHubCard = ({ data, oss }: { data: GithubActivity; oss: GithubOss | null
       </div>
 
       {/* 2. Headline Stats */}
-      <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+      <div className="grid grid-cols-2 gap-2 lg:grid-cols-4">
         {stats.map((s) => {
           const isStreak = s.key.includes("Streak") || s.key === "dayStreak";
           return (
@@ -544,10 +544,10 @@ const GitHubCard = ({ data, oss }: { data: GithubActivity; oss: GithubOss | null
                   href={`https://github.com/pulls?q=is%3Apr+author%3A${GITHUB_USER}+is%3Amerged`}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1 transition-colors hover:text-purple-300"
+                  className="inline-flex items-center gap-1 transition-colors hover:text-blue-300"
                   title="View all merged pull requests on GitHub"
                 >
-                  <span className="size-1.5 rounded-full bg-purple-400" />
+                  <span className="size-1.5 rounded-full bg-blue-400" />
                   {mergedCount} merged
                 </a>
               )}
@@ -568,10 +568,10 @@ const GitHubCard = ({ data, oss }: { data: GithubActivity; oss: GithubOss | null
                   href={`https://github.com/${GITHUB_USER}?tab=repositories`}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1 transition-colors hover:text-sky-300"
+                  className="inline-flex items-center gap-1 transition-colors hover:text-blue-300"
                   title="View active repositories on GitHub"
                 >
-                  <span className="size-1.5 rounded-full bg-sky-400" />
+                  <span className="size-1.5 rounded-full bg-blue-400" />
                   {pushesCount} pushed
                 </a>
               )}
@@ -591,11 +591,11 @@ const GitHubCard = ({ data, oss }: { data: GithubActivity; oss: GithubOss | null
                     href={prUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="gh-oss-row group flex items-center justify-between gap-2.5 rounded-lg border border-black-50/70 bg-black-200/50 px-3 py-2 transition-all hover:border-purple-400/40 hover:bg-black-100 hover:shadow-[0_2px_12px_rgba(0,0,0,0.5)] cursor-pointer"
+                    className="gh-oss-row group flex items-center justify-between gap-2.5 rounded-lg border border-black-50/70 bg-black-200/50 px-3 py-2 transition-all hover:border-blue-400/40 hover:bg-black-100 hover:shadow-[0_2px_12px_rgba(0,0,0,0.5)] cursor-pointer"
                     title={`Open PR #${p.number} on ${p.repo}: ${title}`}
                   >
                     <div className="flex items-center gap-2 min-w-0">
-                      <span className="inline-flex items-center gap-1 rounded-full border border-purple-500/30 bg-purple-500/10 px-2 py-0.5 text-[9.5px] font-semibold text-purple-400 uppercase tracking-wide shrink-0">
+                      <span className="inline-flex items-center gap-1 rounded-full border border-blue-500/30 bg-blue-500/10 px-2 py-0.5 text-[9.5px] font-semibold text-blue-400 uppercase tracking-wide shrink-0">
                         <GitPullRequest className="size-2.5" />
                         merged
                       </span>
@@ -637,8 +637,8 @@ const GitHubCard = ({ data, oss }: { data: GithubActivity; oss: GithubOss | null
                         isApproved
                           ? "border border-emerald-500/30 bg-emerald-500/10 text-emerald-400"
                           : isChanges
-                          ? "border border-amber-500/30 bg-amber-500/10 text-amber-400"
-                          : "border border-sky-500/30 bg-sky-500/10 text-sky-400"
+                          ? "border border-blue-500/30 bg-blue-500/10 text-blue-400"
+                          : "border border-blue-500/30 bg-blue-500/10 text-blue-400"
                       )}>
                         {isApproved ? (
                           <CheckCircle2 className="size-2.5" />
