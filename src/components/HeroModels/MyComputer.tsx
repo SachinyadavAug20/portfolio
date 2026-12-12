@@ -40,8 +40,8 @@ export function MyComputer({
       <mesh position={[0.12, 0.35, 0.55]} rotation={[-Math.PI / 2, 0, 0]}>
         <planeGeometry args={[0.3, 0.2]} />
         <meshStandardMaterial
-          color="#62e0ff"
-          emissive="#62e0ff"
+          color="#74c7ec"
+          emissive="#74c7ec"
           emissiveIntensity={0.3 + nightness * 0.7}
           transparent
           opacity={0.4 + nightness * 0.4}

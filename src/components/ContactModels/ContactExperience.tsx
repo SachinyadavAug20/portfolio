@@ -36,19 +36,19 @@ const ContactExperience = ({
       gl={glProps}
       frameloop={reduced ? "demand" : active ? "always" : "never"}
     >
-      <ambientLight intensity={0.5} color="#fff4e6" />
-      <directionalLight position={[5, 5, 3]} intensity={2.5} color="#ffd9b3" />
+      <ambientLight intensity={0.5} color="#eef2f8" />
+      <directionalLight position={[5, 5, 3]} intensity={2.5} color="#dce6ff" />
       <directionalLight
         position={[5, 9, 1]}
         castShadow
         intensity={2.5}
-        color="#ffd9b3"
+        color="#dce6ff"
       />
       <ContactLights />
       {/* procedural night — the night preset was another multi-MB HDR download */}
       <Environment resolution={128} frames={1}>
         <Lightformer intensity={0.5} position={[0, 6, -6]} scale={[10, 5, 1]} color="#415b8f" />
-        <Lightformer intensity={0.8} position={[-4, 2, 3]} rotation-y={Math.PI / 3} scale={[4, 2, 1]} color="#ffca8f" />
+        <Lightformer intensity={0.8} position={[-4, 2, 3]} rotation-y={Math.PI / 3} scale={[4, 2, 1]} color="#93b4f8" />
         <Lightformer intensity={0.4} position={[4, 3, -2]} rotation-y={-Math.PI / 3} scale={[5, 3, 1]} color="#6f86c9" />
       </Environment>
       {!isTouch && (
@@ -71,7 +71,7 @@ const ContactExperience = ({
           rotation={[-Math.PI / 2, 0, 0]}
         >
           <planeGeometry args={[30, 30]} />
-          <meshStandardMaterial color="#a46b2d" />
+          <meshStandardMaterial color="#202027" />
         </mesh>
       </group>
     </Canvas>

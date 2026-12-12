@@ -18,7 +18,7 @@ export const HeroModelPlaceholder = () => {
       {/* Retro 3D Computer Holographic Wireframe Card */}
       <div className="relative w-full max-w-[340px] sm:max-w-[420px] aspect-square flex flex-col items-center justify-center">
         {/* Ambient Cyan/Teal Halo */}
-        <div className="absolute inset-10 rounded-full bg-cyan-500/10 blur-3xl animate-pulse" />
+        <div className="absolute inset-10 rounded-full bg-blue-500/10 blur-3xl animate-pulse" />
 
         {/* Isometric Retro PC SVG Illustration */}
         <div className="relative w-64 sm:w-80 transition-transform duration-700 hover:scale-105">
@@ -108,7 +108,7 @@ export const HeroModelPlaceholder = () => {
             <text
               x="94"
               y="74"
-              fill="#22d3ee"
+              fill="#1e66f5"
               fontSize="9"
               fontFamily="monospace"
               fontWeight="bold"
@@ -118,7 +118,7 @@ export const HeroModelPlaceholder = () => {
             <text
               x="94"
               y="88"
-              fill="#38bdf8"
+              fill="#1653c9"
               fontSize="8"
               fontFamily="monospace"
               opacity={terminalLine >= 0 ? 0.9 : 0.2}
@@ -152,7 +152,7 @@ export const HeroModelPlaceholder = () => {
               y="126"
               width="6"
               height="9"
-              fill="#22d3ee"
+              fill="#1e66f5"
               className="animate-pulse"
             />
 
@@ -239,16 +239,16 @@ export const HeroModelPlaceholder = () => {
                 x2="100%"
                 y2="100%"
               >
-                <stop offset="0%" stopColor="#0891b2" stopOpacity="0.4" />
-                <stop offset="100%" stopColor="#0284c7" stopOpacity="0.1" />
+                <stop offset="0%" stopColor="#1e66f5" stopOpacity="0.4" />
+                <stop offset="100%" stopColor="#1653c9" stopOpacity="0.1" />
               </linearGradient>
             </defs>
           </svg>
         </div>
 
         {/* Minimal Floating Status Badge */}
-        <div className="mt-3 flex items-center gap-2 rounded-full border border-cyan-500/30 bg-zinc-950/80 px-3 py-1 font-mono text-[11px] text-cyan-300 shadow-lg backdrop-blur-md">
-          <span className="size-2 rounded-full bg-cyan-400 animate-pulse" />
+        <div className="mt-3 flex items-center gap-2 rounded-full border border-blue-500/30 bg-zinc-950/80 px-3 py-1 font-mono text-[11px] text-blue-300 shadow-lg backdrop-blur-md">
+          <span className="size-2 rounded-full bg-blue-400 animate-pulse" />
           <span>Interactive 3D Workspace · Initializing</span>
         </div>
       </div>

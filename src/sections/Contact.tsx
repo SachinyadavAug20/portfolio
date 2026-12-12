@@ -345,7 +345,7 @@ const Contact = ({ initialMode }: ContactProps = {}) => {
             <Check className="size-6 stroke-[2.5]" />
           </div>
           <div className="flex flex-col gap-1">
-            <h3 className="text-base sm:text-lg font-semibold text-grad text-grad-hero">Message sent!</h3>
+            <h3 className="text-base sm:text-lg font-semibold text-foreground">Message sent!</h3>
             <p className="text-xs sm:text-sm text-white-50/70 max-w-xs">
               Thanks{sentName ? `, ${sentName}` : ""} — your note landed in my inbox. I usually reply within 24 hours.
             </p>
@@ -549,8 +549,8 @@ const Contact = ({ initialMode }: ContactProps = {}) => {
               }}
               className={`font-semibold underline underline-offset-4 transition-colors cursor-pointer ${
                 contactMode === "meeting"
-                  ? "text-cyan-600 dark:text-cyan-400 decoration-cyan-600 dark:decoration-cyan-400"
-                  : "text-cyan-600/80 dark:text-cyan-400/80 decoration-cyan-600/40 dark:decoration-cyan-400/40 hover:text-cyan-500 dark:hover:text-cyan-300"
+                  ? "text-[var(--nav-accent)] decoration-[var(--nav-accent)]"
+                  : "text-[var(--nav-accent)]/75 decoration-[var(--nav-accent)]/40 hover:text-[var(--nav-accent)]"
               }`}
             >
               schedule a call
@@ -597,7 +597,7 @@ const Contact = ({ initialMode }: ContactProps = {}) => {
                 }}
                 className={`inline-flex items-center gap-1.5 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full text-xs font-medium transition-all duration-200 cursor-pointer active:scale-95 touch-manipulation ${
                   contactMode === "meeting"
-                    ? "bg-cyan-500 text-black font-semibold shadow-xs"
+                    ? "bg-[var(--contact-bg)] text-[var(--contact-text)] font-semibold shadow-xs"
                     : "text-zinc-600 dark:text-zinc-400 hover:text-foreground"
                 }`}
               >
@@ -631,7 +631,7 @@ const Contact = ({ initialMode }: ContactProps = {}) => {
                   <div
                     ref={sceneRef}
                     data-testid="contact-scene"
-                    className="relative w-full h-full min-h-[380px] xl:min-h-[440px] bg-[#cd7c2e] hover:cursor-grab rounded-3xl overflow-hidden shadow-lg border border-black-50"
+                    className="relative w-full h-full min-h-[380px] xl:min-h-[440px] bg-[#18181b] hover:cursor-grab rounded-3xl overflow-hidden shadow-lg border border-black-50"
                   >
                     {sceneNear && (
                       <div className="scene-in">

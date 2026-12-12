@@ -20,14 +20,14 @@ const HeroLights = () => {
         angle={0.4}
         intensity={accent(20)}
         penumbra={0.5}
-        color="#4cc9f0"
+        color="#74c7ec"
       />
       <spotLight
         position={[-2, 3, 3]}
         angle={0.5}
         intensity={accent(25)}
         penumbra={1}
-        color="#9d4edd"
+        color="#b4befe"
       />
       <rectAreaLight
         color={tod.color}
@@ -40,12 +40,12 @@ const HeroLights = () => {
       <pointLight
         position={[0, 0.5, 0]}
         intensity={accent(8)}
-        color="#7209b7"
+        color="#74c7ec"
       />
       <pointLight
         position={[1, 1, -1.5]}
         intensity={accent(8)}
-        color="#0d00a4"
+        color="#1e66f5"
       />
     </>
   );

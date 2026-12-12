@@ -32,7 +32,7 @@ const HeroExperience = ({ active = true }: { active?: boolean }) => {
   }, [tod]);
 
   const sectionColor = useMemo(() => {
-    const c = new THREE.Color("#22d3ee")
+    const c = new THREE.Color("#89b4fa")
       .multiplyScalar(0.4 + 0.6 * tod.factor)
       .lerp(new THREE.Color(tod.color), 0.2);
     return c.getStyle();
@@ -94,7 +94,7 @@ const HeroExperience = ({ active = true }: { active?: boolean }) => {
       <Environment resolution={128} frames={1}>
         <color attach="background" args={["#0b1020"]} />
         <Lightformer intensity={2.2} position={[0, 5, -8]} scale={[12, 6, 1]} color="#bcd3ff" />
-        <Lightformer intensity={1.4} position={[-6, 2, 2]} rotation-y={Math.PI / 2} scale={[8, 3, 1]} color="#ffb37a" />
+        <Lightformer intensity={1.4} position={[-6, 2, 2]} rotation-y={Math.PI / 2} scale={[8, 3, 1]} color="#93b4f8" />
         <Lightformer intensity={1.1} position={[6, 3, 1]} rotation-y={-Math.PI / 2} scale={[8, 4, 1]} color="#7aa2ff" />
         <Lightformer intensity={0.6} position={[0, -4, 0]} rotation-x={Math.PI / 2} scale={[10, 10, 1]} color="#2a3350" />
       </Environment>
