@@ -115,6 +115,10 @@ const RootLayout = () => {
     /* Honor prefers reduced-motion for every motion/react interaction
         (whileTap springs below) without affecting view transitions. */
     <MotionConfig reducedMotion="user">
+      {/* First tab stop: jump past the chrome to the page itself */}
+      <a href="#main" className="skip-link">
+        Skip to content
+      </a>
       {/* Global ambient honeycomb — code-split so blog pages skip Three.js */}
       <Suspense fallback={null}>
         <WaveHexGrid />
@@ -132,6 +136,8 @@ const RootLayout = () => {
       <CommandPalette />
       <DevShortcuts />
       <div
+        id="main"
+        tabIndex={-1}
         key={rendered.pathname}
         className={`page-content transition-[padding] duration-200 ${canViewTransition ? undefined : "page-enter"} ${isBlog ? (sidebarCollapsed ? "md:pl-16" : "md:pl-64 lg:pl-72") : ""}`}
       >
